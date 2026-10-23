@@ -5,7 +5,7 @@ Phòng Kỹ thuật — Công ty Cổ phần TEXO Tư vấn và Đầu tư.
 
 Hỗ trợ CẢ HAI nghị định (dùng song song trong giai đoạn chuyển tiếp):
   - NĐ 06/2021: định kỳ 8 mục (IVa) / hoàn thành 12 mục (IVb)
-  - NĐ 207/2026 (hiệu lực 01/7/2027): định kỳ 9 mục / hoàn thành 13 mục
+  - NĐ 207/2026 (hiệu lực 01/7/2026): định kỳ 9 mục / hoàn thành 13 mục
 
 HYBRID: lớp quy tắc (rule-based) luôn chạy, miễn phí, cục bộ.
 AI là LỰA CHỌN bổ sung — người dùng tự nhập API key (Claude/Gemini/OpenAI/tương thích).
@@ -27,6 +27,7 @@ from core import llm
 from core import ai_reviewer
 from core.generate_review_docx import generate as gen_docx
 from core.render_html import build_html
+from core import ui
 
 APP_DIR = os.path.dirname(os.path.abspath(__file__))
 CRIT_DIR = os.path.join(APP_DIR, 'criteria')
@@ -69,139 +70,98 @@ def delete_key(provider):
         json.dump(d, f, ensure_ascii=False, indent=2)
 
 
-st.set_page_config(page_title='TVGS Checker — TEXO', page_icon='📋', layout='wide')
-
-# ---------------- BẢO MẬT CƠ BẢN ----------------
-try:
-    PASSWORD = st.secrets.get('APP_PASSWORD', None) or os.environ.get('APP_PASSWORD', 'texo2026')
-except Exception:
-    PASSWORD = os.environ.get('APP_PASSWORD', 'texo2026')
-
-if 'authed' not in st.session_state:
-    st.session_state.authed = False
-
-if not st.session_state.authed:
-    st.markdown("<h2 style='color:#1F4E79'>📋 TVGS Checker — Phòng Kỹ thuật TEXO</h2>",
-                unsafe_allow_html=True)
-    pw = st.text_input('Nhập mật khẩu để sử dụng', type='password')
-    if st.button('Đăng nhập', type='primary') or pw:
-        if pw == PASSWORD:
-            st.session_state.authed = True
-            st.rerun()
-        elif pw:
-            st.error('Sai mật khẩu.')
-    st.stop()
+APP_VERSION = '2.1'
+TITLE = 'Kiểm tra báo cáo Tư vấn giám sát'
+ui.setup('TEXO · ' + TITLE, '📋')
+ui.gate('Kiểm tra báo cáo TVGS')
 
 # ---------------- SIDEBAR: CHẾ ĐỘ AI + BẢO MẬT + HƯỚNG DẪN ----------------
 with st.sidebar:
-    st.header('🧠 Chế độ phân tích')
-    use_ai = st.radio('Chọn chế độ', ['Không dùng AI (mặc định, miễn phí)',
-                                      'Dùng AI (tự nhập API key)'],
-                      label_visibility='collapsed').startswith('Dùng AI')
-
+    st.markdown('### 🤖 Trợ lý AI (tùy chọn)')
+    prov_keys = list(llm.PROVIDERS.keys())
+    pv = st.selectbox('Nhà cung cấp', ['(Không dùng AI)'] + prov_keys,
+                      format_func=lambda k: llm.PROVIDERS[k]['label'] if k in llm.PROVIDERS else k)
+    use_ai = pv != '(Không dùng AI)'
     provider = model = base_url = api_key = None
     ai_ready = False
-    if use_ai:
-        prov_keys = list(llm.PROVIDERS.keys())
-        provider = st.selectbox('Nhà cung cấp AI', prov_keys,
-                                format_func=lambda k: llm.PROVIDERS[k]['label'])
-        st.caption(llm.PROVIDERS[provider]['note'])
-
+    if not use_ai:
+        st.caption('Đang chạy bằng bộ quy tắc TEXO – miễn phí, dữ liệu không rời máy.')
+    else:
+        provider = pv
         saved = load_saved_keys()
         sk = saved.get(provider, {})
-        has_saved = provider in saved
-        if has_saved:
-            st.caption('🔑 Đã có key lưu sẵn cho nhà cung cấp này trên máy.')
-        api_key = st.text_input('API key', value=sk.get('api_key', ''), type='password',
-                                help='Có thể bấm "Lưu key vào máy" để lần sau khỏi nhập lại.')
+        api_key = st.text_input('API key', value=sk.get('api_key', ''), type='password')
         if llm.PROVIDERS[provider]['needs_base_url']:
-            base_url = st.text_input('Base URL (bắt buộc)', value=sk.get('base_url', ''),
+            base_url = st.text_input('Base URL', value=sk.get('base_url', ''),
                                      placeholder='https://openrouter.ai/api/v1')
-
-        ka, kb = st.columns(2)
-        if ka.button('💾 Lưu key vào máy', use_container_width=True, disabled=not api_key):
-            save_key(provider, api_key, base_url)
-            st.success('Đã lưu key vào máy này (file .api_keys.json trong thư mục app).')
-        if kb.button('🗑️ Xóa key đã lưu', use_container_width=True, disabled=not has_saved):
-            delete_key(provider)
-            st.warning('Đã xóa key đã lưu cho nhà cung cấp này. Tải lại trang (F5) để làm mới ô nhập.')
-
         mkey = f'models_{provider}'
-        if st.button('🔄 Lấy danh sách model', use_container_width=True,
-                     disabled=not api_key):
-            ok, res = llm.list_models(provider, api_key, base_url)
+        if st.button('Lấy danh sách model', disabled=not api_key):
+            with st.spinner('Đang lấy danh sách model…'):
+                ok, res = llm.list_models(provider, api_key, base_url)
             if ok:
                 st.session_state[mkey] = res
-                st.success(f'Tìm thấy {len(res)} model.')
             else:
                 st.error(res)
         models = st.session_state.get(mkey, [])
         if models:
-            model = st.selectbox('Chọn model', models)
-        else:
-            st.caption('Dán key rồi bấm "Lấy danh sách model" để chọn model thật của key '
-                       '(không gõ tay tên model — tên model đổi liên tục).')
+            model = st.selectbox('Model', models)
+            if st.button('Kiểm tra kết nối'):
+                with st.spinner('Đang gọi thử…'):
+                    ok, msg = llm.test_connection(provider, model, api_key, base_url)
+                (st.success if ok else st.error)(('Kết nối được: ' if ok else '') + msg)
+        st.caption(llm.PROVIDERS[provider]['note'])
 
-        if model and st.button('✅ Kiểm tra kết nối', use_container_width=True):
-            with st.spinner('Đang gọi thử...'):
-                ok, msg = llm.test_connection(provider, model, api_key, base_url)
-            st.success(f'Kết nối OK: {msg}') if ok else st.error(msg)
-
+        luu = st.checkbox('Lưu key trên máy này', value=provider in saved)
+        if luu and api_key:
+            if sk.get('api_key') != api_key or sk.get('base_url', '') != (base_url or ''):
+                save_key(provider, api_key, base_url)
+        elif not luu and provider in saved:
+            delete_key(provider)
+        st.caption('⚠️ Bật AI thì **toàn văn báo cáo** được gửi tới nhà cung cấp đã chọn – báo cáo mật dùng '
+                   'chế độ không AI. Chỉ lưu key trên máy cá nhân, không lưu trên Streamlit Cloud; lộ key do '
+                   'cách dùng thuộc trách nhiệm người dùng.')
         ai_ready = bool(api_key and model and
                         (base_url or not llm.PROVIDERS[provider]['needs_base_url']))
+        if not ai_ready:
+            st.info('Nhập key và chọn model để bật AI.')
+
+        with st.expander('📖 Lấy API key ở đâu, lỗi thường gặp'):
+            st.markdown(
+                '- Claude: console.anthropic.com → API keys\n'
+                '- Gemini: aistudio.google.com → Get API key (có bậc miễn phí)\n'
+                '- OpenAI: platform.openai.com → API keys\n'
+                '- OpenRouter: openrouter.ai → Keys (loại "Tương thích OpenAI", '
+                'Base URL `https://openrouter.ai/api/v1`)\n\n'
+                '**Lỗi thường gặp:** `401/403` key sai hoặc quên Base URL; `404` model đã bị gỡ → '
+                'lấy lại danh sách model; `429` hết hạn mức → đổi model nhẹ hơn hoặc chờ; '
+                'kết quả AI bị cụt → chọn model mạnh hơn.')
 
     st.divider()
-    st.subheader('🔐 Bảo mật')
-    st.markdown(
-        '- Mặc định API key **chỉ giữ trong phiên**. Nếu bấm **"Lưu key vào máy"**, key được lưu '
-        '**dạng văn bản thường** vào file `.api_keys.json` trong thư mục app — chỉ nên dùng trên '
-        '**máy cá nhân của bạn**, KHÔNG dùng trên máy chung/đám mây công khai. Bấm '
-        '**"Xóa key đã lưu"** để gỡ bất cứ lúc nào.\n'
-        '- Bật AI ⇒ **toàn văn báo cáo được gửi** tới nhà cung cấp AI bạn chọn. '
-        'Báo cáo mật/nhạy cảm → dùng chế độ Không AI (xử lý cục bộ).\n'
-        '- Không dán/lưu key trên máy công cộng; không chia sẻ key; lộ key do cách dùng '
-        'thuộc trách nhiệm người dùng.\n'
-        '- Mật khẩu app đổi được qua **Settings → Secrets** (`APP_PASSWORD`).')
-
-    with st.expander('📖 Hướng dẫn lấy & dùng API key'):
-        st.markdown(
-            '**Lấy key ở đâu?**\n'
-            '- Claude: console.anthropic.com → API keys\n'
-            '- Gemini: aistudio.google.com → Get API key (có bậc miễn phí)\n'
-            '- OpenAI: platform.openai.com → API keys\n'
-            '- OpenRouter: openrouter.ai → Keys (dùng loại "Tương thích OpenAI", '
-            'Base URL `https://openrouter.ai/api/v1`)\n\n'
-            '**Các bước:** dán key → (tùy chọn) *Lưu key vào máy* → bấm *Lấy danh sách model* → '
-            'chọn model → *Kiểm tra kết nối* → quay lại trang chính bấm *Phân tích sâu bằng AI*.\n\n'
-            '**Lỗi thường gặp:**\n'
-            '- `401/403`: key sai, hoặc dùng key OpenRouter mà quên điền Base URL\n'
-            '- `404`: model đã bị gỡ → bấm lại *Lấy danh sách model*\n'
-            '- `429`: hết hạn mức → đổi model nhẹ hơn (flash/mini), chờ reset, hoặc bật billing\n'
-            '- Kết quả AI bị cụt → app tự vá JSON, nhưng nên chọn model mạnh hơn')
-
-    st.divider()
-    st.caption('Chế độ Không AI: quét quy tắc TEXO, chạy cục bộ, miễn phí. '
-               'Chế độ AI: đánh giá sâu từng mục theo chú thích kiểm tra gốc, '
-               'trên nền kết quả quy tắc.')
+    if ai_ready:
+        ui.badge(f'AI sẵn sàng – {model}', 'green')
+    elif use_ai:
+        ui.badge('Chưa đủ cấu hình AI → chạy bằng quy tắc', 'orange')
+    else:
+        ui.badge('Chế độ quy tắc (không AI)', 'grey')
+    st.caption('')
+    ui.logout_button()
+    st.caption('⚖️ Rà soát văn bản pháp luật, tiêu chuẩn viện dẫn bằng TEXO Legal Reviewer trước khi trình ký.')
+    st.caption(f'Kiểm tra báo cáo TVGS v{APP_VERSION} · Xây dựng: Hoàng Đức Vũ')
 
 # ---------------- HEADER ----------------
-st.markdown(
-    "<div style='border-bottom:3px solid #1F4E79;padding-bottom:6px;margin-bottom:8px'>"
-    "<span style='color:#1F4E79;font-size:26px;font-weight:800'>📋 TVGS Checker</span> "
-    "<span style='color:#E8731A;font-weight:700'> — Phiếu đánh giá báo cáo TVGS</span><br>"
-    "<span style='color:#595959'>Phòng Kỹ thuật — Công ty Cổ phần TEXO Tư vấn và Đầu tư · "
-    "Phụ lục IV NĐ 06/2021 (ĐK 8 / HT 12 mục) &amp; NĐ 207/2026 (ĐK 9 / HT 13 mục)</span></div>",
-    unsafe_allow_html=True)
+ui.header(TITLE, 'Phòng Kỹ thuật · Phụ lục IV – NĐ 06/2021 (định kỳ 8 / hoàn thành 12 mục) và '
+                 'NĐ 207/2026 (định kỳ 9 / hoàn thành 13 mục)')
 
-if not use_ai:
-    st.info('🛡️ Chế độ **KHÔNG AI** — kiểm tra bằng bộ quy tắc TEXO, dữ liệu xử lý cục bộ.')
-elif ai_ready:
-    st.success(f'🧠 AI sẵn sàng: **{llm.PROVIDERS[provider]["label"]} / {model}** — '
-               'kết quả quy tắc vẫn chạy trước, AI phân tích sâu khi bạn bấm nút.')
-else:
-    st.warning('🧠 Đã chọn dùng AI nhưng **chưa đủ thiết lập** (key / model / Base URL) — '
-               'hoàn thiện ở thanh bên trái. Trong lúc đó app vẫn chạy chế độ quy tắc.')
+with st.expander('📘 Hướng dẫn sử dụng'):
+    st.markdown(
+        '1. Chọn **loại báo cáo** và **nghị định** (để *Tự nhận diện* nếu không chắc).\n'
+        '2. **Tải báo cáo TVGS** (.docx khuyến nghị, hoặc .pdf có lớp chữ) – app chấm ngay bằng bộ quy tắc.\n'
+        '3. **(Tuỳ chọn) Trợ lý AI** ở thanh bên: chọn nhà cung cấp → dán key → *Lấy danh sách model* → '
+        '*Kiểm tra kết nối*, rồi bấm **Phân tích sâu bằng AI**.\n'
+        '4. Hiệu chỉnh thông tin, xếp loại, nhận xét từng mục → **tải phiếu đánh giá** Word hoặc HTML.\n\n'
+        'Phiếu chỉ hỗ trợ đánh giá – người kiểm tra đọc lại báo cáo và chịu trách nhiệm ý kiến cuối cùng.')
 
+st.markdown('##### 📥 Tải báo cáo cần kiểm tra')
 cs1, cs2 = st.columns(2)
 type_choice = cs1.radio('Loại báo cáo', ['Tự nhận diện', 'HOÀN THÀNH', 'ĐỊNH KỲ'],
                         horizontal=True)
@@ -210,10 +170,10 @@ nd_choice = cs2.radio('Nghị định áp dụng',
                       horizontal=True,
                       help='Cả 2 mẫu được dùng song song trong giai đoạn chuyển tiếp. '
                            'Để "Tự nhận diện" nếu không chắc.')
-up = st.file_uploader('Tải lên báo cáo TVGS (.docx — khuyến nghị, hoặc .pdf)',
+up = st.file_uploader('Chọn hoặc kéo thả báo cáo TVGS (.docx – khuyến nghị, hoặc .pdf)',
                       type=['docx', 'pdf'])
 if not up:
-    st.info('⬆️ Tải file báo cáo lên để bắt đầu kiểm tra.')
+    st.info('Tải file báo cáo ở trên để bắt đầu kiểm tra.')
     st.stop()
 
 # ---------------- TRÍCH XUẤT + QUY TẮC (luôn chạy) ----------------
@@ -286,13 +246,16 @@ mode_tag = 'ai' if using_ai_result else 'rule'
 nd_label = 'NĐ 207/2026' if decree == 'nd207' else 'NĐ 06/2021'
 so_muc = meta['so_muc_chuan']
 loai_label = ('ĐỊNH KỲ' if rtype == 'dinh_ky' else 'HOÀN THÀNH') + f' ({so_muc} mục)'
-c1, c2, c3, c4 = st.columns(4)
-c1.metric('Loại báo cáo', loai_label, f'độ tin cậy {conf}')
-c2.metric('Nghị định', nd_label, f'độ tin cậy {dconf}')
-c3.metric('Mục tìm thấy', f"{len(meta['sections_found'])}/{meta['so_muc_chuan']}",
-          f"thiếu {len(meta['sections_missing'])}" if meta['sections_missing'] else 'đủ mục')
-c4.metric('Xếp loại sơ bộ', review['ket_qua_chung']['xep_loai'],
-          'AI + quy tắc' if using_ai_result else 'Quy tắc')
+n_found, n_std = len(meta['sections_found']), meta['so_muc_chuan']
+n_miss = len(meta['sections_missing'])
+xl = review['ket_qua_chung']['xep_loai']
+XL_COLOR = {'ĐẠT': 'green', 'ĐẠT CÓ ĐIỀU KIỆN': 'blue', 'CẦN SỬA': 'orange', 'KHÔNG ĐẠT': 'red'}
+k = st.columns(4)
+ui.kpi(k[0], 'Định kỳ' if rtype == 'dinh_ky' else 'Hoàn thành', 'Loại báo cáo', f'{so_muc} mục · tin cậy {conf}')
+ui.kpi(k[1], nd_label.replace('NĐ ', 'NĐ\u00a0'), 'Nghị định', f'tin cậy {dconf}')
+ui.kpi(k[2], f'{n_found}/{n_std}', 'Mục tìm thấy', f'thiếu {n_miss} mục' if n_miss else 'đủ mục',
+       'orange' if n_miss else 'green')
+ui.kpi(k[3], xl, 'Xếp loại sơ bộ', 'AI + quy tắc' if using_ai_result else 'quy tắc', XL_COLOR.get(xl, 'blue'))
 with st.expander('Dấu hiệu nhận diện loại báo cáo & nghị định'):
     st.markdown('**Loại báo cáo:**')
     for s in signals:
@@ -304,7 +267,7 @@ with st.expander('Dấu hiệu nhận diện loại báo cáo & nghị định')
         st.caption('⚠️ Bạn đang ÉP nghị định thủ công — bỏ ép (chọn "Tự nhận diện") nếu muốn app tự đoán.')
 
 # ---------------- HIỆU CHỈNH TRƯỚC KHI XUẤT ----------------
-st.subheader('✏️ Hiệu chỉnh trước khi xuất phiếu')
+st.markdown('##### ✏️ Hiệu chỉnh trước khi xuất phiếu')
 cc1, cc2 = st.columns(2)
 review['du_an'] = cc1.text_input('Dự án / Công trình', review.get('du_an', ''),
                                  key=f'da_{mode_tag}')
@@ -367,7 +330,7 @@ with tab3:
     st.json(review)
 
 # ---------------- TẢI VỀ ----------------
-st.subheader('⬇️ Tải kết quả')
+st.markdown('##### 📥 Tải phiếu đánh giá')
 base = (f"Danh gia bao cao TVGS {'dinh ky' if rtype == 'dinh_ky' else 'hoan thanh'} - "
         f"{(review.get('du_an') or up.name.rsplit('.', 1)[0])[:60]}").strip()
 if using_ai_result:

@@ -1,8 +1,12 @@
-# tvgs-checker-app
+# Kiểm tra báo cáo Tư vấn giám sát (tvgs-checker-app) – v2.1
 
-Web app kiểm tra **báo cáo Tư vấn Giám sát (TVGS)** theo Phụ lục IV — NĐ 06/2021 **và** NĐ 207/2026 (hiệu lực 01/7/2027), của Phòng Kỹ thuật — Công ty CP TEXO Tư vấn và Đầu tư.
+Web app kiểm tra **báo cáo Tư vấn Giám sát (TVGS)** theo Phụ lục IV — NĐ 06/2021 **và** NĐ 207/2026 (hiệu lực 01/7/2026), của Phòng Kỹ thuật — Công ty CP TEXO Tư vấn và Đầu tư.
 
 Hỗ trợ cả 4 mẫu (dùng song song trong giai đoạn chuyển tiếp): **định kỳ** 8 mục (NĐ06) / 9 mục (NĐ207) — PL IVa; **hoàn thành** 12 mục (NĐ06) / 13 mục (NĐ207) — PL IVb. Tự nhận diện loại + nghị định, cho phép ép thủ công. Kết quả xuất ra **phiếu đánh giá .docx** (A4, định dạng Phòng Kỹ thuật) và **HTML** xem trực tiếp.
+
+## Bản 2.1 – đồng bộ giao diện
+
+Đăng nhập và giao diện đồng bộ với bộ app Phòng Kỹ thuật (Đề cương, Khối lượng, Hồ sơ chất lượng, Legal Reviewer, Quyết định đoàn, Rà soát hợp đồng): đăng nhập gọn có logo TEXO, đầu trang logo + tiêu đề, ô KPI (loại báo cáo, nghị định, mục tìm thấy, xếp loại), thanh bên "Trợ lý AI (tùy chọn)" với ô "Lưu key trên máy này", nút Đăng xuất. Giao diện dùng chung ở `core/ui.py`, logo ở `assets/logo_texo.png`, giao diện sáng cố định trong `.streamlit/config.toml`.
 
 ## Hai chế độ phân tích (HYBRID)
 
@@ -77,3 +81,5 @@ Lấy key: Claude (console.anthropic.com) · Gemini (aistudio.google.com — có
 - Khuyến nghị upload **.docx** (đọc được bảng + đánh số tự động của Word). PDF kém chính xác hơn.
 - Kết quả (kể cả khi dùng AI) **không thay thế đánh giá chuyên môn** — người kiểm tra xác nhận lại trước khi phát hành. Trước khi tải phiếu có thể hiệu chỉnh trực tiếp: thông tin dự án, xếp loại, trạng thái/nhận xét từng mục, kết luận.
 - Phần gọi API viết theo "API giả định" (chưa chạy bằng key thật trong môi trường phát triển) — lần đầu dùng hãy bấm **Kiểm tra kết nối** trước.
+
+_Người xây dựng: Hoàng Đức Vũ – Phòng Kỹ thuật._
