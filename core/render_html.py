@@ -74,6 +74,24 @@ def build_html(d):
 
     kn = ''.join(f'<li style="margin:5px 0">{e(x)}</li>' for x in d.get('kien_nghi', []))
 
+    so = 1
+    p_ph = p_kn = ''
+    so += 1
+    if ph:
+        p_ph = f'<h2><span class="n">{so}</span> CÁC PHÁT HIỆN CHÍNH</h2><ul style="padding-left:18px">{ph}</ul>'
+        so += 1
+    so_ct = so
+    so += 1
+    if kn:
+        p_kn = f'<h2><span class="n">{so}</span> YÊU CẦU CHỈNH SỬA &amp; KIẾN NGHỊ</h2><ol style="padding-left:20px">{kn}</ol>'
+        so += 1
+    bo_sung = ''
+    for b in d.get('bang_bo_sung', []):
+        bo_sung += (f'<h2><span class="n">{so}</span> {e(b["tieu_de"].upper())}</h2>' + (f'<p>{e(b["dan"])}</p>' if b.get("dan") else '') + '<table><tr>'
+                    + ''.join(f'<th>{e(c)}</th>' for c in b['cot']) + '</tr>'
+                    + ''.join('<tr>' + ''.join(f'<td>{e(c)}</td>' for c in h) + '</tr>' for h in b['hang']) + '</table>')
+        so += 1
+
     return f"""<!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8">
 <title>{e(d.get('tieu_de'))}</title>
@@ -116,30 +134,29 @@ def build_html(d):
   <div class="r">{e(kq.get('tom_tat'))}</div>
 </div>
 <div>
- <span class="chip" style="color:#2E7D32">{tk.get('dat', 0)}</span>tiêu chí ĐẠT&nbsp;&nbsp;&nbsp;
- <span class="chip" style="color:#B7791F">{tk.get('can_sua', 0)}</span>điểm CẦN SỬA&nbsp;&nbsp;&nbsp;
- <span class="chip" style="color:#C0392B">{tk.get('loi', 0)}</span>LỖI / mâu thuẫn&nbsp;&nbsp;&nbsp;
+ <span class="chip" style="color:#2E7D32">{tk.get('dat', 0)}</span>mục ĐẠT&nbsp;&nbsp;&nbsp;
+ <span class="chip" style="color:#B7791F">{tk.get('can_sua', 0)}</span>mục CẦN SỬA&nbsp;&nbsp;&nbsp;
+ <span class="chip" style="color:#C0392B">{tk.get('loi', 0)}</span>mục CÓ LỖI&nbsp;&nbsp;&nbsp;
  <span class="chip" style="color:#C0392B">{tk.get('muc_thieu', 0)}</span>mục THIẾU
 </div>
 <h2><span class="n">1</span> TỔNG HỢP ĐÁNH GIÁ THEO MỤC</h2>
 <table><tr><th class="c" style="width:60px">Mục</th><th>Nội dung</th>
 <th class="c" style="width:110px">Kết quả</th><th>Nhận xét chính</th></tr>{rows}</table>
-<h2><span class="n">2</span> CÁC PHÁT HIỆN CHÍNH</h2>
-<ul style="padding-left:18px">{ph or '<li>Không có phát hiện đáng kể.</li>'}</ul>
-<h2><span class="n">3</span> ĐÁNH GIÁ CHI TIẾT TỪNG MỤC</h2>
+{p_ph}
+<h2><span class="n">{so_ct}</span> ĐÁNH GIÁ CHI TIẾT TỪNG MỤC</h2>
 {detail}
-<h2><span class="n">4</span> YÊU CẦU CHỈNH SỬA &amp; KIẾN NGHỊ</h2>
-<ol style="padding-left:20px">{kn or '<li>Không có.</li>'}</ol>
-<h2><span class="n">5</span> KẾT LUẬN</h2>
+{p_kn}
+{bo_sung}
+<h2><span class="n">{so}</span> KẾT LUẬN</h2>
 <div class="concl">{e(d.get('ket_luan'))}</div>
 <div class="sig">
   <div><b style="color:{C['primary']}">NGƯỜI ĐÁNH GIÁ</b><br>
        <i style="color:{C['grey']};font-size:12px">(Ký, ghi rõ họ tên)</i><br><br><br><br>
        <b>{e(d.get('nguoi_danh_gia_ten'))}</b></div>
-  <div><b style="color:{C['primary']}">TRƯỞNG PHÒNG KỸ THUẬT</b><br>
+  <div><b style="color:{C['primary']}">TRƯỞNG PHÒNG<br>KỸ THUẬT</b><br>
        <i style="color:{C['grey']};font-size:12px">(Ký, ghi rõ họ tên)</i><br><br><br><br>
        <b>{e(d.get('truong_phong_ten'))}</b></div>
 </div>
 <footer><span>Phòng Kỹ thuật — TEXO • {e(d.get('ngay_danh_gia'))}</span>
-<span>tvgs-checker-app (kiểm tra tự động không AI — cần chuyên môn xác nhận)</span></footer>
+<span>Kết quả hỗ trợ kiểm tra — cần chuyên môn xác nhận</span></footer>
 </body></html>"""

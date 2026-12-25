@@ -3,7 +3,8 @@
 analyzer.py — Tầng phân tích KHÔNG dùng AI cho tvgs-checker-app.
 
 Gồm:
-- Tầng 1: kiểm tra từ khóa/bảng biểu bắt buộc theo criteria (như skill gốc)
+- Tầng 1: kiểm tra từ khóa/bảng biểu bắt buộc theo criteria
+- Luật nội dung R1–R15: gọi thẳng loi/content_rules.py (cộng lũy kế, ngày tháng, căn cứ pháp lý, tiêu đề mục...)
 - Tầng 1.5 (heuristic): các quy tắc đối chiếu chéo thay cho AI —
   mâu thuẫn nội bộ, nhầm bản chất mục 5, phụ lục dẫn chiếu thiếu, chữ ký,
   văn bản pháp lý hết hiệu lực, mục quá sơ sài, lỗi chính tả phổ biến,
@@ -14,6 +15,8 @@ Output: dict review_data tương thích generate_review_docx.generate().
 
 import re
 import datetime
+
+from .loi_chung import content_rules
 
 # Lỗi chính tả/đánh máy hay gặp trong báo cáo TVGS (regex, mô tả)
 TYPOS = [
@@ -57,8 +60,45 @@ def _grade(n_missing, n_total, has_loi, is_missing_section):
     return 'CAN_SUA'
 
 
+def thong_ke(danh_gia_muc):
+    """Đếm số MỤC theo trạng thái (khớp nhãn trong phiếu Word)."""
+    dem = lambda s: sum(1 for m in danh_gia_muc if m['trang_thai'] == s)
+    return {'dat': dem('DAT'), 'can_sua': dem('CAN_SUA'), 'loi': dem('LOI'), 'muc_thieu': dem('THIEU')}
+
+
+def _cau_luat(f, so_vd=3):
+    """Một phát hiện của luật nội dung → câu đọc được trong phiếu."""
+    s = f"{f['ten']}: {f['noi_dung']}"
+    vd = f.get('vi_du') or []
+    if vd:
+        s += '. Cụ thể: ' + '; '.join(v.strip().rstrip('.;') for v in vd[:so_vd])
+        if len(vd) > so_vd:
+            s += f'; và {len(vd) - so_vd} chỗ khác'
+    if f['muc_do'] != 'LOI':
+        s += ' (cần người kiểm tra xác minh)'
+    return s.rstrip('.') + '.'
+
+
+def _ngan(s, n=110):
+    """Rút ngắn cho bảng tổng hợp, không cắt giữa chữ."""
+    s = s.split(' Cụ thể: ')[0]
+    return s if len(s) <= n else s[:n].rsplit(' ', 1)[0].rstrip(' ,;:(“"') + '…'
+
+
+def _muc_cua_luat(f):
+    """Các mục mà phát hiện này thuộc về (luật tổng hợp nhiều mục thì đọc từ ví dụ)."""
+    if f.get('muc'):
+        return [f['muc']]
+    so = []
+    for v in f.get('vi_du') or []:
+        m = re.match(r'\[?Mục (\d+)\b', v)
+        if m and f'muc_{m.group(1)}' not in so:
+            so.append(f'muc_{m.group(1)}')
+    return so
+
+
 def analyze(extracted, criteria, nguoi_danh_gia_ten='', truong_phong_ten='Hoàng Đức Vũ',
-            so_phieu=''):
+            so_phieu='', tat_luat=None):
     meta = extracted.get('_meta', {})
     rtype = meta.get('loai_bao_cao', 'hoan_thanh')
     decree = meta.get('nghi_dinh', 'nd06')
@@ -167,11 +207,20 @@ def analyze(extracted, criteria, nguoi_danh_gia_ten='', truong_phong_ten='Hoàng
     #    CHƯA có chữ ký khi kiểm tra — việc thiếu chữ ký ở bước này là bình thường. Thông tin chữ ký
     #    (nếu đọc được từ text) vẫn hiển thị ở tab 'Chi tiết trích xuất' để tham khảo.
 
-    # 6) Văn bản pháp lý hết hiệu lực
-    if re.search(r'15/2021/NĐ-CP|Nghị định\s*(số\s*)?15/2021|NĐ\s*15/2021', full_text, re.IGNORECASE):
-        msg = ("Dẫn chiếu NĐ 15/2021 — đã được THAY THẾ bởi NĐ 175/2024 "
-               "(quy định chi tiết Luật Xây dựng về quản lý hoạt động xây dựng). Cần cập nhật.")
-        findings.append(('CAN_SUA', msg)); add_issue('can_cu', msg)
+    # 6) LUẬT NỘI DUNG R1–R15 (cùng một file với bộ quy tắc gốc)
+    luat, exclude, luat_info = content_rules.run(extracted, criteria, tat_luat)
+    n_loi_luat = 0
+    for f in luat:
+        loi = f['muc_do'] == 'LOI'
+        n_loi_luat += loi
+        findings.append((f['muc_do'] if loi else 'CAN_SUA', _cau_luat(f)))
+        for mk in _muc_cua_luat(f):
+            if f['id'] == 'R15':
+                rieng = [v for v in f['vi_du'] if v.startswith(f"Mục {mk[4:]} ")]
+                nang = mk in ('muc_7', 'muc_8', 'muc_10')
+                add_issue(mk, 'Tiêu đề chưa đúng nguyên văn mẫu. ' + '; '.join(rieng) + '.', loi=loi and nang)
+            else:
+                add_issue(mk, _cau_luat(f, 6), loi=loi)
 
     # 7) Lỗi chính tả phổ biến
     typo_found = []
@@ -251,7 +300,7 @@ def analyze(extracted, criteria, nguoi_danh_gia_ten='', truong_phong_ten='Hoàng
 
         # "CÁCH 2": mục dẫn chiếu phụ lục → GỘP nội dung phụ lục vào mục khi chấm
         refs = refs_per_muc.get(key, [])
-        resolved = [n for n in refs if n in apx_by_so]
+        resolved = [n for n in refs if n in apx_by_so and apx_by_so[n] not in exclude.get(key, set())]
         aug_text = text
         n_tbl = tbl_counts.get(key, 0)
         for n in resolved:
@@ -302,7 +351,7 @@ def analyze(extracted, criteria, nguoi_danh_gia_ten='', truong_phong_ten='Hoàng
         if st == 'DAT' and len(van_de) > 0:
             st = 'CAN_SUA'
         nx = ('Đủ nội dung bắt buộc theo mẫu' if st == 'DAT'
-              else (van_de[0][:90] if van_de else 'Cần rà soát'))
+              else (_ngan(van_de[0]) if van_de else 'Cần rà soát'))
         danh_gia_muc.append({'muc': f'Mục {i}', 'ten': ten, 'trang_thai': st,
                              'nhan_xet_ngan': nx, 'dat_duoc': dat_duoc, 'van_de': van_de})
 
@@ -318,13 +367,16 @@ def analyze(extracted, criteria, nguoi_danh_gia_ten='', truong_phong_ten='Hoàng
     elif tpl_issues:
         findings.append(('CAN_SUA', "Lưu ý trình tự/đánh số mục: " + tpl_issues[0]))
 
+
     # ============ TỔNG HỢP ============
     n_loi = sum(1 for m in danh_gia_muc if m['trang_thai'] == 'LOI') + \
         sum(1 for sev, _ in findings if sev == 'LOI' and True) - len(loi_flags & set(f'muc_{i}' for i in range(1, max_muc + 1)))
     n_loi = max(n_loi, sum(1 for sev, _ in findings if sev == 'LOI'))
     n_can_sua = sum(1 for m in danh_gia_muc if m['trang_thai'] == 'CAN_SUA')
 
-    if sai_mau or n_thieu >= 3 or n_loi >= 5:
+    # Lỗi của luật nội dung → CẦN SỬA; KHÔNG ĐẠT chỉ khi sai mẫu, thiếu nhiều mục hoặc nhiều mâu thuẫn nội bộ
+    n_loi_khac = sum(1 for sev, _ in findings if sev == 'LOI') - n_loi_luat
+    if sai_mau or n_thieu >= 3 or n_loi_khac >= 5:
         xep_loai = 'KHÔNG ĐẠT'
     elif n_loi > 0 or n_thieu > 0:
         xep_loai = 'CẦN SỬA'
@@ -336,14 +388,25 @@ def analyze(extracted, criteria, nguoi_danh_gia_ten='', truong_phong_ten='Hoàng
     # kiến nghị tự sinh
     kien_nghi = []
     for m in danh_gia_muc:
-        if m['trang_thai'] in ('LOI', 'THIEU') and m['van_de']:
-            kien_nghi.append(f"{m['muc']} ({m['ten']}): {m['van_de'][0]}")
+        y = [v for v in m['van_de'] if not v.startswith('Tiêu đề chưa đúng')]     # tiêu đề gom vào một kiến nghị riêng
+        if m['trang_thai'] in ('LOI', 'THIEU') and y and not (y[0].startswith('Thiếu ') and len(y) < len(m['van_de'])):
+            kien_nghi.append(f"{m['muc']} ({m['ten']}): {y[0]}")
     for sev, msg in findings:
-        if sev == 'LOI' and not any(msg[:40] in k for k in kien_nghi):
+        if sev == 'LOI' and not msg.startswith('Tiêu đề mục so với mẫu:') and not any(msg[:40] in k for k in kien_nghi):
             kien_nghi.append(msg)
     if typo_found:
         kien_nghi.append('Soát lỗi chính tả toàn văn trước khi trình ký.')
-    kien_nghi = kien_nghi[:10]
+    kien_nghi = kien_nghi[:12]
+
+    # bảng đối chiếu tiêu đề (luật R15)
+    bang = []
+    hang = [[m['muc'].replace('Mục ', ''), g('muc_' + m['muc'][4:]).strip().split('\n')[0],
+             criteria.get('muc_' + m['muc'][4:], {}).get('tieu_de_chuan', '')]
+            for m in danh_gia_muc for f in luat if f['id'] == 'R15' and 'muc_' + m['muc'][4:] in _muc_cua_luat(f)]
+    if hang:
+        kien_nghi.append('Sửa tiêu đề mục ' + ', '.join(h[0] for h in hang) + ' theo đúng nguyên văn Phụ lục IV (xem bảng đối chiếu tiêu đề).')
+        bang.append({'tieu_de': 'Đối chiếu tiêu đề các mục', 'dan': '', 'cot': ['Mục', 'Đang ghi', 'Ghi đúng'],
+                     'rong': [1.4, 5.2, 9.4], 'hang': hang})
 
     nd_text = 'NĐ 207/2026' if decree == 'nd207' else 'NĐ 06/2021'
     loai_text = (f'Báo cáo định kỳ ({max_muc} mục — Phụ lục IVa, {nd_text})' if rtype == 'dinh_ky'
@@ -377,9 +440,11 @@ def analyze(extracted, criteria, nguoi_danh_gia_ten='', truong_phong_ten='Hoàng
         'nguoi_danh_gia_ten': nguoi_danh_gia_ten,
         'truong_phong_ten': truong_phong_ten,
         'ket_qua_chung': {'xep_loai': xep_loai, 'tom_tat': tom_tat},
-        'thong_ke': {'dat': total_pass, 'can_sua': total_miss,
-                     'loi': sum(1 for sev, _ in findings if sev == 'LOI'),
-                     'muc_thieu': n_thieu},
+        'thong_ke': thong_ke(danh_gia_muc),
+        'luat_noi_dung': luat,
+        'ky_luat': luat_info,
+        'kien_nghi': kien_nghi,
+        'bang_bo_sung': bang,
         'danh_gia_muc': danh_gia_muc,
         'phat_hien_chinh': [{'muc_do': sev, 'noi_dung': msg} for sev, msg in findings],
         'ket_luan': ket_luan,
@@ -402,5 +467,5 @@ def guess_project_info(extracted):
     for k, p in pats.items():
         m = re.search(p, src, re.IGNORECASE)
         if m:
-            out[k] = m.group(1).strip().rstrip('.;')[:160]
+            out[k] = m.group(1).strip().rstrip('.;) ')[:160]
     return out

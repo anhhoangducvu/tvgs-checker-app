@@ -6,7 +6,7 @@
     "version": "2.0",
     "description": "Báo cáo HOÀN THÀNH công tác giám sát thi công xây dựng gói thầu/giai đoạn/hạng mục công trình/công trình — lập khi kết thúc gói thầu, giai đoạn hoặc hạng mục. 12 mục theo Phụ lục IVb. Khác với báo cáo định kỳ (8 mục, Phụ lục IVa).",
     "created": "2026-06-10",
-    "updated_by": "Hoàng Đức Vũ + Claude (hợp nhất tvgs_chung.json v1.0 + chú thích trong file Phu luc 4 - ND 06-2021.docx)",
+    "updated_by": "Hoàng Đức Vũ (hợp nhất tvgs_chung.json v1.0 + chú thích trong file Phu luc 4 - ND 06-2021.docx)",
     "nghi_dinh": "nd06"
   },
   "cau_truc_muc": {
@@ -198,7 +198,7 @@
       "Hồ sơ dự thầu đã duyệt chưa? Hợp đồng có đóng dấu, đủ pháp lý không?",
       "Có KẾT LUẬN cụ thể: năng lực con người + máy móc + thiết bị phù hợp hay không so với hồ sơ dự thầu và hợp đồng?",
       "Có đánh giá đầy đủ cho TẤT CẢ nhà thầu tham gia (kể cả thầu phụ) không?",
-      "Năng lực nhân sự có đối chiếu quy định hiện hành (NĐ 175/2024) không?"
+      "Năng lực nhân sự có đối chiếu quy định tại thời điểm báo cáo (NĐ 175/2024, báo cáo trước 01/7/2026) không?"
     ],
     "loi_thuong_gap": [
       "Thiếu bảng kiểm tra chi tiết, chỉ có nhận xét tổng quát",

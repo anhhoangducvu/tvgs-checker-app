@@ -5,9 +5,9 @@
     "nghi_dinh": "nd207",
     "so_muc": 9,
     "version": "2.0",
-    "description": "Báo cáo ĐỊNH KỲ về công tác giám sát thi công — lập theo NĐ 207/2026/NĐ-CP (hiệu lực 01/7/2027, thay NĐ 06/2021). So với mẫu cũ 8 mục: BỔ SUNG mục 5 'Đánh giá sự phù hợp của kết quả thí nghiệm, quan trắc, kiểm định so với yêu cầu thiết kế'; các mục 5-8 cũ dịch xuống thành 6-9.",
+    "description": "Báo cáo ĐỊNH KỲ về công tác giám sát thi công — lập theo NĐ 207/2026/NĐ-CP (hiệu lực 01/7/2026, thay NĐ 06/2021). So với mẫu cũ 8 mục: BỔ SUNG mục 5 'Đánh giá sự phù hợp của kết quả thí nghiệm, quan trắc, kiểm định so với yêu cầu thiết kế'; các mục 5-8 cũ dịch xuống thành 6-9.",
     "created": "2026-06-20",
-    "updated_by": "Hoàng Đức Vũ + Claude (từ Phụ lục IV NĐ 207/2026 + chú thích trong file PHỤ LỤC IV - ND 207-2026.docx)"
+    "updated_by": "Hoàng Đức Vũ (từ Phụ lục IV NĐ 207/2026 + chú thích trong file PHỤ LỤC IV - ND 207-2026.docx)"
   },
   "cau_truc_muc": {
     "description": "9 đầu mục bắt buộc theo Phụ lục IVa NĐ 207/2026",
@@ -125,7 +125,7 @@
   },
   "muc_2": {
     "ten": "Năng lực nhà thầu thi công (so với hồ sơ dự thầu + hợp đồng)",
-    "chu_thich_goc": "a) Tên đơn vị thi công. b) Đánh giá năng lực chỉ huy trưởng/giám đốc dự án/người phụ trách kỹ thuật so với hợp đồng và quy định pháp luật hiện hành (NĐ 175/2024) — phải có BẢNG KÊ thể hiện đánh giá bằng tiêu chí gì. c) Thống kê + đánh giá máy móc thiết bị phục vụ thi công TRONG KỲ so với hợp đồng — phải có BẢNG THỐNG KÊ. Phải thể hiện hồ sơ dự thầu đã được duyệt chưa, hợp đồng xây dựng có đóng dấu/đủ pháp lý không.",
+    "chu_thich_goc": "a) Tên đơn vị thi công. b) Đánh giá năng lực chỉ huy trưởng/giám đốc dự án/người phụ trách kỹ thuật so với hợp đồng và quy định pháp luật hiện hành (NĐ 212/2026, thay NĐ 175/2024 từ 01/7/2026) — phải có BẢNG KÊ thể hiện đánh giá bằng tiêu chí gì. c) Thống kê + đánh giá máy móc thiết bị phục vụ thi công TRONG KỲ so với hợp đồng — phải có BẢNG THỐNG KÊ. Phải thể hiện hồ sơ dự thầu đã được duyệt chưa, hợp đồng xây dựng có đóng dấu/đủ pháp lý không.",
     "tu_khoa_bat_buoc": [
       {
         "pattern": "năng lực",
@@ -161,13 +161,13 @@
     "cau_hoi_tu_duy": [
       "Có nêu tên TỪNG đơn vị thi công không?",
       "Hồ sơ dự thầu đã được duyệt chưa? Hợp đồng xây dựng có đóng dấu, đủ tính pháp lý không?",
-      "Có bảng kê tiêu chí đánh giá chỉ huy trưởng/GĐDA/phụ trách kỹ thuật, đối chiếu hợp đồng và NĐ 175/2024 không?",
+      "Có bảng kê tiêu chí đánh giá chỉ huy trưởng/GĐDA/phụ trách kỹ thuật, đối chiếu hợp đồng và NĐ 212/2026 không?",
       "Có bảng thống kê máy móc thiết bị TRONG KỲ và đánh giá phù hợp với hợp đồng không?"
     ],
     "loi_thuong_gap": [
       "Chỉ nhận xét chung 'đủ năng lực' mà không có bảng kê tiêu chí",
       "Thống kê máy móc cả dự án thay vì trong kỳ báo cáo",
-      "Dẫn chiếu nghị định cũ (NĐ 15/2021) thay vì NĐ 175/2024"
+      "Dẫn chiếu nghị định đã hết hiệu lực (NĐ 175/2024 hoặc NĐ 15/2021) thay vì NĐ 212/2026"
     ]
   },
   "muc_3": {

@@ -1,117 +1,140 @@
 # -*- coding: utf-8 -*-
-"""Giao diện dùng chung theo bộ app Phòng Kỹ thuật TEXO (Đề cương, Khối lượng, Hồ sơ chất lượng…):
-màn hình đăng nhập gọn (logo, tên app, mật khẩu), đầu trang logo + tiêu đề, ô KPI, khung kết luận."""
+"""Giao diện theo nhận diện các app Phòng Kỹ thuật TEXO: nền sáng, thẻ trắng, tím than, xanh cyan.
+Trang đăng nhập dùng chung nằm ở core/dang_nhap.py (dùng chung cho mọi app)."""
 import base64
-import hmac
+import html
 import os
 
 import streamlit as st
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.dirname(HERE)
+from . import dang_nhap as DN
+from .phien_ban import MO_TA, TEN
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LOGO = os.path.join(ROOT, "assets", "logo_texo.png")
-DEFAULT_PASSWORD = "texo2026"
+ICON = os.path.join(ROOT, "assets", "bieu_tuong.png")
 
 CSS = """
 <style>
-/* Chừa chỗ cho thanh công cụ Streamlit, không che tiêu đề / logo */
-header[data-testid="stHeader"] {background: transparent;}
-.block-container {padding-top: 3.6rem !important; max-width: 1250px;}
-.texo-head {display:flex; align-items:center; gap:16px; border-bottom:3px solid #2E5496;
-  padding-bottom:8px; margin-bottom:14px;}
-.texo-head img {height:42px; width:auto; background:#fff; padding:3px 8px; border-radius:6px;}
-.texo-head .t1 {font-size:1.45rem; font-weight:700; color:inherit; line-height:1.2;}
-.texo-head .t2 {font-size:.9rem; color:inherit; opacity:.7;}
-.kpi {border-top:4px solid #2E5496; background:#EAF0F7; padding:10px 12px; border-radius:4px;
-  text-align:center; margin-bottom:10px;}
-.kpi .v {font-size:1.9rem; font-weight:700; line-height:1.2;}
-.kpi .l {font-weight:600; color:#1F3864;} .kpi .s {font-size:.8rem; color:#595959;}
-.ket-luan {border-left:6px solid; padding:10px 14px; border-radius:4px; margin:8px 0 14px 0; color:#1a1a1a;}
-.ai-badge {display:inline-block; padding:3px 10px; border-radius:999px; font-size:.82rem; font-weight:600;}
+:root {--tim:#0C0150; --xanh:#01A0C7; --muc:#2b2b33; --mo:#5d6172; --vien:#dfe2ec; --nen:#f4f6fb;}
+.stApp {background:var(--nen);}
+[data-testid="stExpander"] details {background:#fff;}
+header[data-testid="stHeader"] {background:transparent;}
+.block-container {padding:3.4rem 1.6rem 3rem !important; max-width:1240px;}
+section[data-testid="stSidebar"] {background:#fff; border-right:1px solid var(--vien);}
+
+/* Đầu trang */
+.dau {display:flex; align-items:center; gap:16px; background:#fff; border:1px solid var(--vien);
+  border-bottom:3px solid var(--xanh); border-radius:12px 12px 0 0; padding:14px 18px; margin-bottom:4px;}
+.dau img {height:40px; width:auto; flex:none;}
+.dau .c {flex:1; min-width:0;}
+.dau .t1 {font-size:1.4rem; font-weight:700; color:var(--tim); line-height:1.25;}
+.dau .t2 {font-size:.9rem; color:var(--mo);}
+.nhan {display:inline-block; padding:4px 12px; border-radius:999px; font-size:.82rem; font-weight:600; white-space:nowrap;}
+
+/* Thẻ nội dung: mọi st.container(border=True) */
+[class*="st-key-the_"] {background:#fff; border:1px solid var(--vien) !important; border-radius:12px !important; padding:16px 18px !important;}
+.muc {display:flex; align-items:center; gap:10px; font-weight:700; color:var(--tim); font-size:1.02rem; margin:0 0 6px;}
+.muc .so {display:inline-flex; width:26px; height:23px; align-items:center; justify-content:center; background:var(--tim);
+  color:#fff; font-size:.8rem; transform:skewX(-12deg); border-radius:3px; flex:none;}
+.muc .so span {transform:skewX(12deg);}
+
+/* Nút */
+.stButton button, .stDownloadButton button, .stLinkButton a {border-radius:10px; font-weight:600;}
+button[kind="primary"] {background:var(--tim); border-color:var(--tim);}
+button[kind="primary"]:hover {background:#1a0f75; border-color:#1a0f75;}
+button[kind="primary"]:disabled {background:#e3e5ef; border-color:#e3e5ef; color:#6b6f80;}
+
+/* Ô tải hồ sơ: thay chữ tiếng Anh mặc định */
+[data-testid="stFileUploaderDropzone"] {background:#f7fbfd; border:1.5px dashed #8fcfe1; border-radius:12px;}
+[data-testid="stFileUploaderDropzoneInstructions"] * {display:none;}
+[data-testid="stFileUploaderDropzone"]:has([data-testid="stFileUploaderDropzoneInstructions"]) button {font-size:0 !important;}
+[data-testid="stFileUploaderDropzone"]:has([data-testid="stFileUploaderDropzoneInstructions"]) button * {display:none !important;}
+[data-testid="stFileUploaderDropzone"]:has([data-testid="stFileUploaderDropzoneInstructions"]) button::after {content:"Chọn tệp"; font-size:.95rem; font-weight:600; color:var(--tim);}
+[data-testid="stFileUploaderDropzoneInstructions"]::after {content:"Kéo thả báo cáo vào đây. Nhận Word (.docx, nên dùng) hoặc PDF có lớp chữ, tối đa 300 MB."; color:var(--mo); font-size:.92rem;}
+[data-testid="InputInstructions"] {display:none;}
+
+/* Ô số liệu */
+.o-so {display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin:2px 0 6px;}
+.o-so .o {border:1px solid var(--vien); border-top:4px solid var(--tim); background:#fff; padding:10px 12px; border-radius:10px;}
+.o-so .v {font-size:1.8rem; font-weight:700; line-height:1.2; color:var(--tim);}
+.o-so .l {font-weight:600; color:var(--muc); font-size:.92rem;} .o-so .s {font-size:.8rem; color:var(--mo);}
+.o-so .xanh {border-top-color:var(--xanh);} .o-so .cam {border-top-color:#C45911;} .o-so .cam .v {color:#C45911;}
+.o-so .do {border-top-color:#C00000;} .o-so .do .v {color:#C00000;}
+.o-so .la {border-top-color:#2E7D32;} .o-so .la .v {color:#2E7D32;}
+.bang {max-height:520px; overflow:auto; border:1px solid var(--vien); border-radius:10px;}
+.bang table {width:100%; min-width:640px; border-collapse:collapse; margin:0; font-size:.9rem;}
+.bang th {position:sticky; top:0; background:#eef1f8; color:var(--tim); text-align:left; padding:8px 10px; border:0;}
+.bang td {padding:7px 10px; border:0; border-top:1px solid var(--vien); vertical-align:top; color:var(--muc);}
+.ket-luan {padding:10px 14px; border-radius:10px; margin:6px 0 10px; color:var(--muc);}
+[data-baseweb="tab-list"] button p {font-weight:600;}
+[data-testid="stCaptionContainer"], [data-testid="stCaptionContainer"] p {color:var(--mo) !important; opacity:1 !important;}
+.chan {color:var(--mo); font-size:.8rem; line-height:1.5;}
+@media (max-width:760px) {
+  .block-container {padding:3.2rem .8rem 2rem !important;}
+  .dau {flex-wrap:wrap; padding:12px;} .dau img {height:30px;} .dau .t1 {font-size:1.12rem;} .dau .c {flex:1 1 60%;}
+  .o-so {grid-template-columns:repeat(2,1fr);}
+}
 </style>
 """
-COLORS = {"red": ("#C00000", "#FDE4E1"), "orange": ("#C45911", "#FFF1DE"), "green": ("#2E7D32", "#E4F3E6"),
-          "blue": ("#2E5496", "#EAF0F7"), "grey": ("#3B4656", "#ECEFF4")}
+MAU = {"do": ("#C00000", "#FDE4E1"), "cam": ("#8a3d0a", "#FFF1DE"), "la": ("#1f5a24", "#E4F3E6"), "xanh": ("#00566c", "#E1F4FA"), "xam": ("#3B4656", "#ECEFF4")}
 
 
-def _password():
+def mo_app():
+    """Gọi đầu tiên: cấu hình trang, trang đăng nhập, rồi mới nạp kiểu dáng của app."""
+    from PIL import Image
+    DN.setup(TEN, Image.open(ICON))
+    DN.gate(TEN, MO_TA, logo=LOGO)
+    st.markdown(CSS, unsafe_allow_html=True)
+
+
+def rong(ham, *a, **k):
+    """Nút, bảng rộng hết khung – chạy được cả Streamlit cũ lẫn mới."""
     try:
-        if "APP_PASSWORD" in st.secrets:
-            return str(st.secrets["APP_PASSWORD"])
-    except Exception:
-        pass
-    return os.environ.get("APP_PASSWORD", DEFAULT_PASSWORD)
-
-
-def _btn(container, label, **kw):
-    """Nút rộng hết khung – chạy được cả Streamlit cũ (use_container_width) lẫn mới (width='stretch')."""
-    try:
-        return container(label, width="stretch", **kw)
+        return ham(*a, width="stretch", **k)
     except TypeError:
-        return container(label, use_container_width=True, **kw)
+        return ham(*a, use_container_width=True, **k)
 
 
-def setup(title, icon="📋"):
-    st.set_page_config(page_title=title, page_icon=icon, layout="wide",
-                       initial_sidebar_state="expanded" if st.session_state.get("_ok") else "collapsed")
+def nhan(chu, mau="xam"):
+    fg, bg = MAU[mau]
+    return f'<span class="nhan" style="color:{fg}; background:{bg}">{html.escape(chu)}</span>'
 
 
-def gate(title):
-    """Màn hình đăng nhập: logo, tên app, mật khẩu. Chưa đăng nhập thì không hiện thanh bên."""
-    if st.session_state.get("_ok"):
-        return True
-    st.markdown("<style>header[data-testid='stHeader']{background:transparent;}"
-                ".block-container{padding-top:4rem !important;}"
-                "[data-testid='stImage'] img{background:#fff; padding:6px 10px; border-radius:8px;}"
-                "section[data-testid='stSidebar']{display:none;}</style>", unsafe_allow_html=True)
-    _, mid, _ = st.columns([1, 1.6, 1])
-    with mid:
-        if os.path.exists(LOGO):
-            st.image(LOGO, width=170)
-        st.markdown(f"## {title}")
-        st.caption("Phòng Kỹ thuật · Công ty CP TEXO Tư vấn và Đầu tư")
-        with st.form("login"):
-            pw = st.text_input("Mật khẩu", type="password")
-            ok = _btn(st.form_submit_button, "Đăng nhập", type="primary")
-            if ok:
-                if hmac.compare_digest(pw, _password()):
-                    st.session_state["_ok"] = True
-                    st.rerun()
-                else:
-                    st.error("Mật khẩu chưa đúng.")
-    st.stop()
+def dau_trang(che_do_html):
+    with open(LOGO, "rb") as f:
+        anh = base64.b64encode(f.read()).decode()
+    st.markdown(f'<div class="dau"><img src="data:image/png;base64,{anh}" alt="TEXO"/><div class="c"><div class="t1">{TEN}</div>'
+                f'<div class="t2">{MO_TA}</div></div>{che_do_html}</div>', unsafe_allow_html=True)
 
 
-def logout_button():
-    if _btn(st.button, "Đăng xuất"):
+def the(khoa):
+    return st.container(border=True, key="the_" + khoa)
+
+
+def muc(so, chu):
+    st.markdown(f'<div class="muc"><span class="so"><span>{so}</span></span>{html.escape(chu)}</div>', unsafe_allow_html=True)
+
+
+def o_so_lieu(ds):
+    """ds: [(giá trị, tên, chú thích, lớp màu)]"""
+    st.markdown('<div class="o-so">' + "".join(
+        f'<div class="o {m}"><div class="v">{v}</div><div class="l">{l}</div><div class="s">{s}</div></div>' for v, l, s, m in ds)
+        + "</div>", unsafe_allow_html=True)
+
+
+def bang(cot, hang):
+    """Bảng chữ dài: tự xuống dòng, không cắt chữ. cot: [(tên, độ rộng %)]"""
+    st.markdown('<div class="bang"><table><tr>' + "".join(f'<th style="width:{r}%">{html.escape(c)}</th>' for c, r in cot) + "</tr>"
+                + "".join("<tr>" + "".join(f"<td>{html.escape(str(o))}</td>" for o in h) + "</tr>" for h in hang) + "</table></div>", unsafe_allow_html=True)
+
+
+def ket_luan(chu_html, mau):
+    fg, bg = MAU[mau]
+    st.markdown(f'<div class="ket-luan" style="background:{bg}">{chu_html}</div>', unsafe_allow_html=True)
+
+
+def nut_dang_xuat():
+    if rong(st.button, "Đăng xuất"):
         st.session_state.clear()
         st.rerun()
-
-
-def header(title, subtitle):
-    st.markdown(CSS, unsafe_allow_html=True)
-    logo = ""
-    if os.path.exists(LOGO):
-        with open(LOGO, "rb") as f:
-            logo = f'<img src="data:image/png;base64,{base64.b64encode(f.read()).decode()}"/>'
-    st.markdown(f'<div class="texo-head">{logo}<div><div class="t1">{title}</div>'
-                f'<div class="t2">{subtitle}</div></div></div>', unsafe_allow_html=True)
-
-
-def kpi(col, value, label, sub="", color="blue"):
-    fg, bg = COLORS.get(color, COLORS["blue"])
-    col.markdown(f'<div class="kpi" style="border-top-color:{fg}; background:{bg}">'
-                 f'<div class="v" style="color:{fg}">{value}</div>'
-                 f'<div class="l">{label}</div><div class="s">{sub}</div></div>', unsafe_allow_html=True)
-
-
-def callout(text, color="blue"):
-    fg, bg = COLORS.get(color, COLORS["blue"])
-    st.markdown(f'<div class="ket-luan" style="border-color:{fg}; background:{bg}">{text}</div>',
-                unsafe_allow_html=True)
-
-
-def badge(text, color="grey"):
-    fg, bg = COLORS.get(color, COLORS["grey"])
-    st.markdown(f'<span class="ai-badge" style="color:{fg}; background:{bg}">● {text}</span>',
-                unsafe_allow_html=True)

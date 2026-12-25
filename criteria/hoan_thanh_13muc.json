@@ -4,10 +4,10 @@
     "loai_bao_cao": "hoan_thanh",
     "nghi_dinh": "nd207",
     "so_muc": 13,
-    "version": "2.0",
-    "description": "Báo cáo HOÀN THÀNH công tác giám sát — lập theo NĐ 207/2026/NĐ-CP (hiệu lực 01/7/2027, thay NĐ 06/2021). So với mẫu cũ 12 mục: BỔ SUNG mục 10 'Đánh giá công tác thi công theo thiết kế PCCC đã được thẩm định, phê duyệt'; mục 10 cũ (môi trường+PCCC) tách thành mục 11 (chỉ MÔI TRƯỜNG và pháp luật khác); mục 11-12 cũ dịch xuống 12-13.",
+    "version": "2.1",
+    "description": "Báo cáo HOÀN THÀNH công tác giám sát — lập theo NĐ 207/2026/NĐ-CP (hiệu lực 01/7/2026, thay NĐ 06/2021). So với mẫu cũ 12 mục: BỔ SUNG mục 10 'Đánh giá công tác thi công theo thiết kế PCCC đã được thẩm định, phê duyệt'; mục 10 cũ (môi trường+PCCC) tách thành mục 11 (chỉ MÔI TRƯỜNG và pháp luật khác); mục 11-12 cũ dịch xuống 12-13.",
     "created": "2026-06-20",
-    "updated_by": "Hoàng Đức Vũ + Claude (từ Phụ lục IV NĐ 207/2026 + chú thích trong file PHỤ LỤC IV - ND 207-2026.docx)"
+    "updated_by": "Hoàng Đức Vũ (từ Phụ lục IV NĐ 207/2026 + chú thích trong file PHỤ LỤC IV - ND 207-2026.docx)"
   },
   "cau_truc_muc": {
     "description": "13 đầu mục bắt buộc theo Phụ lục IVb NĐ 207/2026",
@@ -89,7 +89,8 @@
     "cau_hoi_tu_duy": [
       "Có nêu rõ ĐỐI TƯỢNG hoàn thành là gì (gói thầu / giai đoạn / hạng mục / công trình) không?",
       "Có dẫn chiếu hợp đồng TVGS (số, ngày ký) không?",
-      "Có ghi khoảng thời gian thực hiện giám sát không?"
+      "Có ghi khoảng thời gian thực hiện giám sát không?",
+      "Chủ thể báo cáo có phải CÔNG TY (không phải Đoàn TVGS) gửi Chủ đầu tư không? Báo cáo hoàn thành PL IVb khác báo cáo định kỳ PL IVa (chỉ Giám sát trưởng ký)."
     ]
   },
   "muc_1": {
@@ -154,16 +155,23 @@
       }
     ],
     "cau_hoi_tu_duy": [
+      "Nội dung có mô tả CÔNG NĂNG thật (nhà ở, văn phòng, hầm để xe...) hay chữ “công năng” chỉ nằm ở tiêu đề?",
       "Mục 1a có đủ: số tầng hầm/nổi, chiều cao, diện tích, công năng, bậc chịu lửa không?",
       "Có nêu rõ công trình CÓ hay KHÔNG có GPXD (số, ngày) hoặc thuộc diện miễn phép không?",
       "Mục 1b có đánh giá đủ 6 đối tượng: GPXD, thiết kế, chỉ dẫn KT, BPTC, BP an toàn, quy chuẩn/tiêu chuẩn không?",
       "Có dẫn chiếu số văn bản thẩm định/phê duyệt thiết kế không?",
-      "Mục 1 có liệt kê ĐẦY ĐỦ các hạng mục TEXO giám sát (kể cả hạng mục con) không, và đánh giá có đúng phạm vi TVGS không?"
+      "Mục 1 có liệt kê ĐẦY ĐỦ các hạng mục TEXO giám sát (kể cả hạng mục con) không, và đánh giá có đúng phạm vi TVGS không?",
+      "Báo cáo hạng mục: có quy mô của CHÍNH hạng mục đó không (số lượng, đường kính, chiều sâu cọc; chiều dày, chiều sâu tường vây; khối lượng móng)?"
     ],
     "loi_thuong_gap": [
       "Thiếu bậc chịu lửa",
       "Chỉ đánh giá so với thiết kế, bỏ sót GPXD/chỉ dẫn KT/quy chuẩn",
-      "Mục 1b chỉ đánh giá 1 hạng mục thay vì toàn bộ phạm vi TVGS"
+      "Mục 1b chỉ đánh giá 1 hạng mục thay vì toàn bộ phạm vi TVGS",
+      "Có quy mô nhưng không có công năng"
+    ],
+    "tieu_de_chuan": "Quy mô công trình",
+    "cum_bat_buoc_tieu_de": [
+      "Quy mô công trình"
     ]
   },
   "muc_2": {
@@ -202,12 +210,21 @@
       "Hồ sơ dự thầu đã duyệt chưa? Hợp đồng có đóng dấu, đủ pháp lý không?",
       "Có KẾT LUẬN cụ thể: năng lực con người + máy móc + thiết bị phù hợp hay không so với hồ sơ dự thầu và hợp đồng?",
       "Có đánh giá đầy đủ cho TẤT CẢ nhà thầu tham gia (kể cả thầu phụ) không?",
-      "Năng lực nhân sự có đối chiếu quy định hiện hành (NĐ 175/2024) không?"
+      "Năng lực nhân sự có đối chiếu quy định hiện hành (NĐ 212/2026) không?",
+      "Năm tốt nghiệp của chỉ huy trưởng có khớp với “đã từng làm chỉ huy trưởng” không? Đối chiếu Điều 38 NĐ 212/2026: hạng I từ 7 năm, hạng II từ 4 năm, hạng III từ 2 năm (đại học).",
+      "Đơn vị thí nghiệm có mã số phòng LAS-XD không, hay chỉ có chứng chỉ năng lực xây dựng?"
     ],
     "loi_thuong_gap": [
       "Thiếu bảng kiểm tra chi tiết, chỉ có nhận xét tổng quát",
       "Không có câu kết luận phù hợp/không phù hợp",
-      "Bỏ sót nhà thầu phụ"
+      "Bỏ sót nhà thầu phụ",
+      "Viết dài từng nhà thầu, lặp câu; nên chuyển thành bảng phụ lục, thân báo cáo chỉ giữ kết luận"
+    ],
+    "tieu_de_chuan": "Đánh giá sự phù hợp về năng lực của nhà thầu thi công xây dựng so với hồ sơ dự thầu và hợp đồng xây dựng",
+    "cum_bat_buoc_tieu_de": [
+      "Đánh giá sự phù hợp về năng lực",
+      "hồ sơ dự thầu",
+      "hợp đồng xây dựng"
     ]
   },
   "muc_3": {
@@ -256,12 +273,22 @@
       "Tiến độ thực tế so với tiến độ được duyệt: nhanh/chậm bao nhiêu? Nguyên nhân chậm (nếu có)?",
       "Tổ chức thi công đúng hay sai so với biện pháp được duyệt? Có thay đổi biện pháp không?",
       "ATLĐ: có tai nạn không? Có đủ các nhóm tiêu chí (tai nạn, bảo hộ, VSMT/PCCC/ANTT, an toàn điện, an toàn máy) không?",
-      "Nếu TVGS chỉ giám sát MỘT PHẦN: có dùng đúng cụm 'một phần' không, hay viết như giám sát toàn bộ?"
+      "Nếu TVGS chỉ giám sát MỘT PHẦN: có dùng đúng cụm 'một phần' không, hay viết như giám sát toàn bộ?",
+      "Số gói thầu ở mục 3 có khớp mục 2 không? Tên nhà/hạng mục trong bảng có khớp tên gói không?",
+      "Gói gồm nhiều phần (móng, hầm, bể) mà mới xong một phần thì có ghi nhầm 100% hợp đồng không?"
     ],
     "loi_thuong_gap": [
       "Gộp tất cả hạng mục thành 1 câu, thiếu chi tiết",
       "Thiếu cụm 'một phần' khi phạm vi TVGS không bao gồm toàn bộ",
-      "Ghi 'đảm bảo tiến độ' nhưng không có số liệu so sánh"
+      "Ghi 'đảm bảo tiến độ' nhưng không có số liệu so sánh",
+      "Cột khối lượng theo hợp đồng ghi “100%” thay cho khối lượng và đơn vị"
+    ],
+    "tieu_de_chuan": "Đánh giá về khối lượng, tiến độ công việc đã hoàn thành, công tác tổ chức thi công và bảo đảm an toàn lao động trong thi công xây dựng công trình",
+    "cum_bat_buoc_tieu_de": [
+      "khối lượng",
+      "tiến độ",
+      "tổ chức thi công",
+      "an toàn lao động"
     ]
   },
   "muc_4": {
@@ -292,14 +319,24 @@
       }
     ],
     "cau_hoi_tu_duy": [
+      "TRỌNG TÂM: có đánh giá công tác thí nghiệm SO VỚI KẾ HOẠCH TỔ CHỨC THÍ NGHIỆM không (số, ngày văn bản duyệt; số lần theo kế hoạch; số lần đã làm; đạt/không đạt)? Nhắc một câu “theo kế hoạch được duyệt” là chưa đủ.",
       "Vật liệu LOẠI GÌ — có danh mục cụ thể (bê tông, thép, xi măng, cát...) không?",
       "Thí nghiệm Ở ĐÂU — có tên + mã số phòng thí nghiệm (LAS-XD số mấy) không?",
       "Có bảng thống kê thí nghiệm cho TỪNG nhà thầu, thể hiện số lần và kết quả đạt/không đạt không?",
-      "Có so sánh với kế hoạch thí nghiệm đã được CĐT chấp thuận không? KH thí nghiệm đã duyệt chưa?"
+      "Có so sánh với kế hoạch thí nghiệm đã được CĐT chấp thuận không? KH thí nghiệm đã duyệt chưa?",
+      "Vật liệu đã đổi so với thiết kế ban đầu (mác bê tông, cấp chống thấm, loại thép) có kết quả thí nghiệm riêng không?"
     ],
     "loi_thuong_gap": [
       "Chỉ ghi 'đảm bảo yêu cầu' chung chung, thiếu danh mục và tên PTN",
       "Không nhắc đến kế hoạch thí nghiệm được duyệt"
+    ],
+    "tieu_de_chuan": "Đánh giá công tác thí nghiệm, kiểm tra vật liệu, sản phẩm xây dựng, cấu kiện, thiết bị lắp đặt vào công trình theo kế hoạch tổ chức thí nghiệm đã được chấp thuận",
+    "cum_bat_buoc_tieu_de": [
+      "Đánh giá",
+      "thí nghiệm",
+      "cấu kiện",
+      "thiết bị lắp đặt",
+      "kế hoạch tổ chức thí nghiệm"
     ]
   },
   "muc_5": {
@@ -325,12 +362,20 @@
       "Máy móc thiết bị yêu cầu kiểm định (cẩu tháp, vận thăng...) có được kê và kiểm định không?",
       "Nếu có quan trắc: ai thực hiện, đề cương ai lập, CĐT duyệt chưa, chu kỳ thế nào?",
       "Nếu ghi 'Không': có căn cứ miễn không, hay là thiếu sót?",
-      "TVGS có tự đưa kết quả quan trắc cụ thể vào không? (Nếu có → vượt phạm vi — kết quả thuộc báo cáo nhà thầu quan trắc)"
+      "TVGS có tự đưa kết quả quan trắc cụ thể vào không? (Nếu có → vượt phạm vi — kết quả thuộc báo cáo nhà thầu quan trắc)",
+      "Hạng mục cọc/tường vây: có kết quả nén tĩnh, siêu âm, khoan lõi, Koden không? Gói quan trắc gồm lún, nghiêng thì có được nêu không? “Đảm bảo” có dẫn báo cáo và ngưỡng cảnh báo không?"
     ],
     "loi_thuong_gap": [
       "Nhầm nội dung thí nghiệm vật liệu vào mục kiểm định/quan trắc",
       "Ghi 'Không' mà không giải thích lý do (đặc biệt CT cấp I)",
       "TVGS tự đưa kết quả quan trắc cụ thể — vượt phạm vi"
+    ],
+    "tieu_de_chuan": "Đánh giá về công tác tổ chức và kết quả kiểm định, quan trắc, thí nghiệm đối chứng (nếu có)",
+    "cum_bat_buoc_tieu_de": [
+      "Đánh giá",
+      "kiểm định",
+      "quan trắc",
+      "thí nghiệm đối chứng"
     ]
   },
   "muc_6": {
@@ -365,11 +410,18 @@
       "Có nêu rõ CÓ hay KHÔNG nghiệm thu giai đoạn? Giai đoạn nào (móng/hầm/cọc/thân/hoàn thiện/cơ điện/hạ tầng)?",
       "Có mô tả quy trình nghiệm thu (nội bộ NTC → TVGS → CĐT) không?",
       "Thành phần ký biên bản nghiệm thu có đủ tư cách không?",
-      "Có nhầm 'theo thiết kế được duyệt' với 'theo biện pháp thi công được phê duyệt' không?"
+      "Có nhầm 'theo thiết kế được duyệt' với 'theo biện pháp thi công được phê duyệt' không?",
+      "Thi công vắt qua 01/7/2026: có tách nghiệm thu trước mốc (NĐ 06/2021) và từ mốc (NĐ 207/2026 Điều 22, 23) không?"
     ],
     "loi_thuong_gap": [
       "Nhầm 'biện pháp thi công được phê duyệt' thành 'thiết kế được duyệt'",
       "Thiếu bảng kê danh mục nghiệm thu"
+    ],
+    "tieu_de_chuan": "Đánh giá về công tác tổ chức nghiệm thu công việc xây dựng, nghiệm thu giai đoạn (nếu có)",
+    "cum_bat_buoc_tieu_de": [
+      "Đánh giá",
+      "nghiệm thu công việc xây dựng",
+      "nghiệm thu giai đoạn"
     ]
   },
   "muc_7": {
@@ -385,12 +437,21 @@
       "CÓ hay KHÔNG thay đổi thiết kế? Trả lời rõ ràng hay mơ hồ?",
       "Nếu CÓ: có danh mục không? Bao nhiêu thay đổi? Ai phê duyệt? Đủ thẩm quyền không? Có ảnh hưởng kết cấu chính không?",
       "Thay đổi có thuộc diện phải thẩm định/thẩm tra lại không? Đã thực hiện chưa? Nếu chưa, báo cáo có đặt vấn đề không?",
-      "Nếu chưa được duyệt: có ý kiến đề nghị phê duyệt không?"
+      "Nếu chưa được duyệt: có ý kiến đề nghị phê duyệt không?",
+      "Danh mục có thể hiện AI đề xuất, AI kiểm tra, AI phê duyệt, số phiếu, nội dung trước – sau không?",
+      "MỞ TỪNG PHIẾU kèm theo: ngày có khớp danh mục không, ô ký của Chủ đầu tư/Ban QLDA có chữ ký không, TVGS có ý kiến đánh giá hay chỉ ghi “đã nhận thông tin”? Số phiếu có đủ so với danh mục không?"
     ],
     "loi_thuong_gap": [
       "Viết 'đã được phê duyệt' nhưng không rõ có thay đổi hay không",
       "Có thay đổi nhưng không lập danh mục",
-      "Bỏ qua yêu cầu thẩm định/thẩm tra thiết kế điều chỉnh"
+      "Bỏ qua yêu cầu thẩm định/thẩm tra thiết kế điều chỉnh",
+      "Ngày duyệt ghi sai năm, có dòng sau cả ngày báo cáo",
+      "Ghi “đều được Chủ đầu tư phê duyệt” nhưng phiếu trống chữ ký"
+    ],
+    "tieu_de_chuan": "Các thay đổi thiết kế và việc thẩm định, phê duyệt thiết kế điều chỉnh trong quá trình thi công xây dựng (nếu có)",
+    "cum_bat_buoc_tieu_de": [
+      "thay đổi thiết kế",
+      "thẩm định, phê duyệt thiết kế điều chỉnh"
     ]
   },
   "muc_8": {
@@ -410,23 +471,32 @@
       "Có danh mục thống kê tồn tại không (hay chỉ câu xác nhận chung)?",
       "Tồn tại đã khắc phục chưa? Nếu chưa: có yêu cầu khắc phục + nguyên nhân + biện pháp không?",
       "Nếu có sự cố: đã nêu nguyên nhân, biện pháp và kết quả khắc phục theo quy định chưa?",
-      "ĐỐI CHIẾU CHÉO: mục 12/kết luận có nhắc tồn tại nào mà mục 8 không nêu không (và ngược lại)?"
+      "ĐỐI CHIẾU CHÉO: mục 13/kết luận có nhắc tồn tại nào mà mục 8 không nêu không (và ngược lại)?",
+      "Kết luận có phủ hết các phần việc của báo cáo không (vd chỉ nói móng, bỏ cọc và tường vây)? Có phiếu xử lý/gói gia cố nào mà mục 8 không giải thích không?"
     ],
     "loi_thuong_gap": [
       "Mục 8 ghi 'không còn tồn tại' nhưng kết luận lại nêu 'còn một số tồn tại cần khắc phục' — mâu thuẫn nội bộ"
+    ],
+    "tieu_de_chuan": "Những tồn tại, khiếm khuyết về chất lượng, sự cố công trình trong quá trình thi công xây dựng công trình (nếu có) và đánh giá nguyên nhân, biện pháp và kết quả khắc phục theo quy định",
+    "cum_bat_buoc_tieu_de": [
+      "khiếm khuyết về chất lượng",
+      "sự cố công trình",
+      "nguyên nhân",
+      "biện pháp",
+      "kết quả khắc phục"
     ]
   },
   "muc_9": {
     "ten": "Sự phù hợp của hồ sơ quản lý chất lượng",
-    "chu_thich_goc": "Yêu cầu rất rõ: phải đánh giá hồ sơ QLCL bằng cách SO SÁNH với quy định trong NĐ 06/2021 (Phụ lục VIb - danh mục hồ sơ hoàn thành). Phù hợp thì đánh giá phù hợp, không phù hợp thì nói không phù hợp.",
+    "chu_thich_goc": "Yêu cầu rất rõ: phải đánh giá hồ sơ QLCL bằng cách SO SÁNH với quy định của NĐ 207/2026 (Phụ lục VII - danh mục hồ sơ hoàn thành công trình; NĐ 06/2021 cũ là Phụ lục VIb). Phù hợp thì đánh giá phù hợp, không phù hợp thì nói không phù hợp.",
     "tu_khoa_bat_buoc": [
       {
-        "pattern": "hồ sơ quản lý chất lượng|hồ sơ QLCL",
+        "pattern": "hồ sơ quản lý chất lượng|hồ sơ QLCL|HSQL",
         "mo_ta": "Nhắc đến hồ sơ QLCL"
       },
       {
-        "pattern": "06/2021|NĐ 06|Nghị định 06",
-        "mo_ta": "Dẫn chiếu NĐ 06/2021"
+        "pattern": "Phụ lục\\s*(VII|7)\\b",
+        "mo_ta": "Đối chiếu Phụ lục VII NĐ 207/2026 (danh mục hồ sơ hoàn thành)"
       },
       {
         "pattern": "phù hợp|đầy đủ|đúng quy định",
@@ -440,13 +510,21 @@
       }
     ],
     "cau_hoi_tu_duy": [
-      "Có đánh giá hồ sơ QLCL bằng cách so sánh với quy định NĐ 06/2021 không, hay chỉ ghi 'phù hợp' suông?",
+      "Có đánh giá hồ sơ QLCL bằng cách so sánh với Phụ lục VII NĐ 207/2026 không, hay chỉ ghi “phù hợp” suông?",
       "Có bảng/phụ lục liệt kê danh mục hồ sơ QLCL không?",
       "Kết luận phù hợp/không phù hợp có rõ ràng không?"
     ],
     "loi_thuong_gap": [
-      "Ghi 'phù hợp quy định hiện hành' mà không dẫn chiếu NĐ 06/2021",
-      "Nhồi cả nội dung quy trình vận hành/bảo trì (thuộc mục 11) vào mục 9"
+      "Ghi “phù hợp quy định hiện hành” mà không dẫn Phụ lục VII NĐ 207/2026",
+      "Dẫn “Phụ lục VIb NĐ 207/2026” — không tồn tại (VIb là của NĐ 06/2021)",
+      "Nhồi cả nội dung quy trình vận hành/bảo trì (thuộc mục 12) vào mục 9"
+    ],
+    "tieu_de_chuan": "Đánh giá về sự phù hợp của hồ sơ quản lý chất lượng theo chỉ dẫn kỹ thuật, hồ sơ thiết kế được thẩm định, phê duyệt và các quy định của pháp luật",
+    "cum_bat_buoc_tieu_de": [
+      "Đánh giá",
+      "hồ sơ quản lý chất lượng",
+      "chỉ dẫn kỹ thuật",
+      "quy định của pháp luật"
     ]
   },
   "muc_10": {
@@ -480,6 +558,7 @@
       }
     ],
     "cau_hoi_tu_duy": [
+      "Báo cáo HẠNG MỤC/GIAI ĐOẠN (cọc, tường vây, móng...) vẫn phải có mục này và trả lời 3 ý: (1) bản vẽ PCCC đã được thẩm duyệt chưa, số và ngày; (2) phần đang nghiệm thu có liên quan, có phù hợp thiết kế PCCC không; (3) giai đoạn này chưa thi công hệ thống PCCC thì ghi rõ là chưa triển khai.",
       "Có khẳng định thi công ĐÚNG theo thiết kế PCCC đã được thẩm định/phê duyệt (dẫn số văn bản thẩm duyệt) không?",
       "Có đánh giá KHOẢNG CÁCH phòng cháy, chữa cháy giữa các hạng mục/công trình lân cận không?",
       "Có đánh giá đường giao thông, bãi đỗ, khoảng trống phục vụ xe chữa cháy/cứu nạn cứu hộ không?",
@@ -490,7 +569,18 @@
     "loi_thuong_gap": [
       "Bỏ trống hoàn toàn — mục mới NĐ 207/2026 nhiều báo cáo còn quên",
       "Chỉ ghi 'tuân thủ quy định PCCC' chung chung, không thể hiện đủ 6 đầu mục",
-      "Gộp PCCC vào mục môi trường như mẫu NĐ 06/2021 cũ"
+      "Gộp PCCC vào mục môi trường như mẫu NĐ 06/2021 cũ",
+      "Mục 10 đang là mục “môi trường + PCCC khi thi công” của mẫu NĐ 06/2021 — sai mẫu"
+    ],
+    "tieu_de_chuan": "Đánh giá công tác thi công xây dựng công trình theo thiết kế đã được thẩm định, phê duyệt về phòng cháy và chữa cháy, bao gồm các nội dung về khoảng cách phòng cháy, chữa cháy; đường bộ, bãi đỗ, khoảng trống phục vụ hoạt động phòng cháy, chữa cháy, cứu nạn, cứu hộ; giải pháp thoát nạn; bậc chịu lửa, giải pháp ngăn cháy, chống cháy lan; giải pháp chống khói và các quy định khác của pháp luật về phòng cháy, chữa cháy và cứu nạn, cứu hộ",
+    "cum_bat_buoc_tieu_de": [
+      "khoảng cách phòng cháy",
+      "bãi đỗ, khoảng trống",
+      "thoát nạn",
+      "bậc chịu lửa",
+      "ngăn cháy, chống cháy lan",
+      "chống khói",
+      "cứu nạn, cứu hộ"
     ]
   },
   "muc_11": {
@@ -509,11 +599,18 @@
     "cau_hoi_tu_duy": [
       "Có dẫn chiếu hồ sơ ĐTM/giấy phép môi trường (số, ngày, ai duyệt) không? Quá trình thi công có đáp ứng không?",
       "Có kết luận rõ 'tuân thủ đầy đủ' pháp luật bảo vệ môi trường hay không?",
-      "Các quy định pháp luật khác có liên quan (nếu có) đã được nêu chưa?"
+      "Các quy định pháp luật khác có liên quan (nếu có) đã được nêu chưa?",
+      "Phần ngầm: có nêu đất đào, dung dịch khoan thải, bùn, nước ngầm và nơi đổ thải được chấp thuận không?"
     ],
     "loi_thuong_gap": [
       "Ghi 'tuân thủ các quy định' chung chung, không dẫn chiếu số văn bản cụ thể",
       "Vẫn gộp PCCC vào đây theo thói quen mẫu cũ (NĐ 207 đã tách PCCC sang mục 10)"
+    ],
+    "tieu_de_chuan": "Đánh giá về sự tuân thủ các quy định của pháp luật về bảo vệ môi trường và các quy định của pháp luật khác có liên quan (nếu có)",
+    "cum_bat_buoc_tieu_de": [
+      "Đánh giá",
+      "bảo vệ môi trường",
+      "pháp luật khác có liên quan"
     ]
   },
   "muc_12": {
@@ -537,7 +634,14 @@
     ],
     "loi_thuong_gap": [
       "Xác nhận 'phù hợp' ở giai đoạn thi công khi quy trình chưa được lập xong",
-      "Bỏ hẳn mục 11, hoặc gộp 1 câu vào mục 9"
+      "Bỏ hẳn mục 12, hoặc gộp 1 câu vào mục 9",
+      "Ghi “phù hợp theo biện pháp thi công được duyệt” — sai căn cứ đánh giá"
+    ],
+    "tieu_de_chuan": "Đánh giá về sự phù hợp của quy trình vận hành, quy trình bảo trì công trình xây dựng theo quy định (nếu có)",
+    "cum_bat_buoc_tieu_de": [
+      "Đánh giá",
+      "quy trình vận hành",
+      "quy trình bảo trì"
     ]
   },
   "muc_13": {
@@ -563,10 +667,15 @@
     "loi_thuong_gap": [
       "Kết luận 'đủ điều kiện' trong khi mục 8 còn tồn tại chưa khắc phục mà không nêu là nghiệm thu có điều kiện",
       "Thiếu thời gian thực hiện hợp đồng trong kết luận"
+    ],
+    "tieu_de_chuan": "Đánh giá về các điều kiện nghiệm thu hoàn thành gói thầu, giai đoạn, hạng mục công trình, công trình xây dựng",
+    "cum_bat_buoc_tieu_de": [
+      "Đánh giá",
+      "điều kiện nghiệm thu hoàn thành"
     ]
   },
   "chu_ky": {
-    "description": "Báo cáo hoàn thành theo mẫu IVb cần: GIÁM SÁT TRƯỞNG ký + NGƯỜI ĐẠI DIỆN THEO PHÁP LUẬT của tổ chức TVGS ký, ghi rõ họ tên, chức vụ và ĐÓNG DẤU",
+    "description": "Báo cáo hoàn thành theo mẫu IVb cần: GIÁM SÁT TRƯỞNG ký + NGƯỜI ĐẠI DIỆN THEO PHÁP LUẬT của tổ chức TVGS ký, ghi rõ họ tên, chức vụ và ĐÓNG DẤU. Phó Tổng Giám đốc ký là chấp nhận: Công ty đã có ủy quyền sẵn, KHÔNG yêu cầu nêu hoặc kèm văn bản ủy quyền",
     "tu_khoa_bat_buoc": [
       {
         "pattern": "GIÁM SÁT TRƯỞNG|Giám sát trưởng",
@@ -576,6 +685,9 @@
         "pattern": "ĐẠI DIỆN|GIÁM ĐỐC|TỔNG GIÁM ĐỐC",
         "mo_ta": "Chữ ký người đại diện theo pháp luật (ký + đóng dấu)"
       }
+    ],
+    "cau_hoi_tu_duy": [
+      "Người ký Giám sát trưởng có trùng với người ký trên các phiếu, biên bản kèm theo không? Nếu khác: có quyết định thay thế không?"
     ]
   },
   "phu_luc": {

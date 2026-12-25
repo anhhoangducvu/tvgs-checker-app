@@ -1,85 +1,38 @@
-# Kiểm tra báo cáo Tư vấn giám sát (tvgs-checker-app) – v2.1
+# Kiểm tra báo cáo tư vấn giám sát
 
-Web app kiểm tra **báo cáo Tư vấn Giám sát (TVGS)** theo Phụ lục IV — NĐ 06/2021 **và** NĐ 207/2026 (hiệu lực 01/7/2026), của Phòng Kỹ thuật — Công ty CP TEXO Tư vấn và Đầu tư.
+Công cụ của Phòng Kỹ thuật, Công ty CP TEXO Tư vấn và Đầu tư. Người xây dựng: Hoàng Đức Vũ.
 
-Hỗ trợ cả 4 mẫu (dùng song song trong giai đoạn chuyển tiếp): **định kỳ** 8 mục (NĐ06) / 9 mục (NĐ207) — PL IVa; **hoàn thành** 12 mục (NĐ06) / 13 mục (NĐ207) — PL IVb. Tự nhận diện loại + nghị định, cho phép ép thủ công. Kết quả xuất ra **phiếu đánh giá .docx** (A4, định dạng Phòng Kỹ thuật) và **HTML** xem trực tiếp.
+Chấm báo cáo TVGS theo Phụ lục IV: định kỳ 8 mục, hoàn thành 12 mục (NĐ 06/2021, báo cáo ghi ngày trước 01/7/2026); định kỳ 9 mục, hoàn thành 13 mục (NĐ 207/2026, từ 01/7/2026).
 
-## Bản 2.1 – đồng bộ giao diện
+## Dùng trên máy Windows
 
-Đăng nhập và giao diện đồng bộ với bộ app Phòng Kỹ thuật (Đề cương, Khối lượng, Hồ sơ chất lượng, Legal Reviewer, Quyết định đoàn, Rà soát hợp đồng): đăng nhập gọn có logo TEXO, đầu trang logo + tiêu đề, ô KPI (loại báo cáo, nghị định, mục tìm thấy, xếp loại), thanh bên "Trợ lý AI (tùy chọn)" với ô "Lưu key trên máy này", nút Đăng xuất. Giao diện dùng chung ở `core/ui.py`, logo ở `assets/logo_texo.png`, giao diện sáng cố định trong `.streamlit/config.toml`.
+1. Lần đầu: bấm đúp `1_CAI_DAT.bat`. Thư viện cài vào Python dùng chung của máy, đủ rồi thì không cài thêm.
+2. Mỗi lần dùng: bấm đúp `2_MO_CONG_CU.bat`. Đóng cửa sổ đen là tắt công cụ.
+3. Mật khẩu mặc định: `texo2026`.
 
-## Hai chế độ phân tích (HYBRID)
+Chọn báo cáo Word (hoặc PDF có lớp chữ) → xem lỗi → hiệu chỉnh → tải phiếu Word. Ngày trên báo cáo viết tay thì nhập ở bước 1.
 
-| | Không AI (mặc định) | Dùng AI (tùy chọn) |
+## Hai lớp kiểm tra
+
+| | Quy tắc (luôn chạy) | AI (tùy chọn) |
 |---|---|---|
-| Chi phí | Miễn phí | Theo API key của bạn |
-| Dữ liệu | Xử lý cục bộ trên server app | **Toàn văn báo cáo gửi tới nhà cung cấp AI** |
-| Cách hoạt động | Bộ quy tắc TEXO: từ khóa bắt buộc, bảng biểu, đối chiếu chéo mâu thuẫn, phụ lục, chữ ký, NĐ hết hiệu lực, chính tả | AI đánh giá sâu từng mục theo **chú thích kiểm tra gốc** + câu hỏi tư duy, **trên nền** kết quả quy tắc (không thay thế) |
-| Cần gì | Không cần gì | API key tự nhập: Claude / Gemini / OpenAI / tương thích OpenAI (OpenRouter...) |
+| Nội dung | Từ khóa, bảng, đúng mẫu, 15 luật nội dung R1–R15, mâu thuẫn giữa các mục | Đọc sâu từng mục trên nền kết quả quy tắc; không xóa được lỗi do luật nội dung tìm ra |
+| Dữ liệu | Không gửi ra ngoài | Toàn văn báo cáo gửi tới nhà cung cấp đã chọn |
+| Cần có | Không | Khóa API của người dùng |
 
-Không có key → app vẫn chạy đầy đủ ở chế độ quy tắc. AI lỗi (401/404/429...) → app báo gợi ý tiếng Việt và tự quay về kết quả quy tắc.
+Báo cáo có dẫn văn bản pháp lý, tiêu chuẩn thì công cụ đối chiếu với kho pháp lý dùng chung, xét tại ngày báo cáo, và góp ý ở thẻ *Văn bản pháp lý*. Không bắt buộc phải dẫn, không trừ điểm. Kho tự cập nhật mỗi khi mở công cụ; mất mạng thì dùng dữ liệu đã lưu.
 
-## Cấu trúc
+Luật mới gây nhiễu: mở *Tùy chọn bộ luật* để tắt từng luật hoặc quay về bộ luật 2.2, 2.1, 2.0.
 
-```
-tvgs-checker-app/
-├── app.py                      # Giao diện Streamlit (cổng mật khẩu, 2 chế độ, hiệu chỉnh, tải về)
-├── requirements.txt            # streamlit, python-docx, requests
-├── packages.txt                # poppler-utils (đọc PDF trên Streamlit Cloud)
-├── .streamlit/config.toml      # theme màu TEXO
-├── core/
-│   ├── extract_sections.py     # Trích xuất mục (bìa, số La Mã tự động, bảng, phụ lục, chữ ký)
-│   ├── analyzer.py             # Lớp quy tắc: Tầng 1 (từ khóa) + Tầng 1.5 (heuristic)
-│   ├── llm.py                  # Gọi AI đa nhà cung cấp qua REST: lấy danh sách model thật,
-│   │                           #   kiểm tra kết nối, vá JSON cắt cụt, map lỗi tiếng Việt
-│   ├── ai_reviewer.py          # Lớp AI: prompt theo chú thích kiểm tra gốc + merge về phiếu
-│   ├── generate_review_docx.py # Render phiếu đánh giá .docx
-│   └── render_html.py          # Render phiếu đánh giá HTML
-└── criteria/
-    ├── dinh_ky_8muc.json       # Tiêu chí báo cáo định kỳ (PL IVa) — kèm chu_thich_goc
-    └── hoan_thanh_12muc.json   # Tiêu chí báo cáo hoàn thành (PL IVb) — kèm chu_thich_goc
-```
+## Đưa lên Streamlit Community Cloud
 
-## Chạy thử trên máy
+Đẩy thư mục lên kho GitHub riêng tư, chọn tệp chạy `app.py`, đặt `APP_PASSWORD = "..."` trong Settings → Secrets. Không đẩy `.api_keys.json`. Mỗi lần cập nhật phải đẩy lại toàn bộ thư mục.
 
-```bash
-pip install -r requirements.txt
-streamlit run app.py
-```
+## Thư mục
 
-Mở http://localhost:8501 — mật khẩu mặc định: `texo2026`.
+- `loi/`, `criteria/`: bộ quy tắc và tiêu chí, chép nguyên từ bản gốc. Không sửa tại đây; sửa ở bản gốc rồi dựng lại.
+- `core/`: giao diện, đăng nhập, ghép kết quả, AI. `cong_cu/`: cài đặt, mở nhanh, tự kiểm tra.
+- `DONG_BO.json`: phiên bản và mã kiểm tra từng tệp. Thanh bên báo "nguyên bản" khi mọi tệp khớp.
+- `_TAI_LIEU_CU/`: tệp của các bản trước.
 
-## Deploy lên Streamlit Community Cloud (miễn phí)
-
-1. Đưa toàn bộ folder này lên 1 repo GitHub (**nên để private** — bộ tiêu chí là kinh nghiệm nội bộ).
-2. Vào https://share.streamlit.io → **New app** → chọn repo, branch `main`, file `app.py` → Deploy.
-3. (Khuyến nghị) Đổi mật khẩu: trang quản lý app → **Settings → Secrets**:
-
-```toml
-APP_PASSWORD = "mat-khau-moi"
-```
-
-Không đặt secret thì mật khẩu mặc định là `texo2026`.
-
-## Dùng chế độ AI
-
-1. Sidebar → chọn **Dùng AI** → chọn nhà cung cấp → dán API key (key chỉ giữ trong phiên, app không lưu).
-2. Bấm **Lấy danh sách model** → chọn model từ danh sách thật của key (không gõ tay — tên model đổi liên tục).
-3. Bấm **Kiểm tra kết nối** để xác nhận key + model.
-4. Upload báo cáo → bấm **Phân tích sâu bằng AI** → hiệu chỉnh → tải .docx / .html.
-
-Lấy key: Claude (console.anthropic.com) · Gemini (aistudio.google.com — có bậc miễn phí) · OpenAI (platform.openai.com) · OpenRouter (openrouter.ai, dùng loại "Tương thích OpenAI" với Base URL `https://openrouter.ai/api/v1`).
-
-## Bảo mật
-
-- API key chỉ tồn tại trong phiên làm việc; app không ghi key ra đĩa, không gửi đi đâu ngoài nhà cung cấp AI bạn chọn.
-- Bật AI nghĩa là toàn văn báo cáo được gửi tới nhà cung cấp AI — báo cáo nhạy cảm hãy dùng chế độ Không AI.
-- Không dán key trên máy công cộng; không commit key lên GitHub; lộ key do cách dùng thuộc trách nhiệm người dùng.
-
-## Lưu ý chất lượng
-
-- Khuyến nghị upload **.docx** (đọc được bảng + đánh số tự động của Word). PDF kém chính xác hơn.
-- Kết quả (kể cả khi dùng AI) **không thay thế đánh giá chuyên môn** — người kiểm tra xác nhận lại trước khi phát hành. Trước khi tải phiếu có thể hiệu chỉnh trực tiếp: thông tin dự án, xếp loại, trạng thái/nhận xét từng mục, kết luận.
-- Phần gọi API viết theo "API giả định" (chưa chạy bằng key thật trong môi trường phát triển) — lần đầu dùng hãy bấm **Kiểm tra kết nối** trước.
-
-_Người xây dựng: Hoàng Đức Vũ – Phòng Kỹ thuật._
+Kiểm tra văn bản pháp luật mới nhất bằng Công cụ Rà soát căn cứ pháp lý.

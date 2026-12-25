@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """
-llm.py — Gọi LLM đa nhà cung cấp qua REST (không SDK), cho tvgs-checker-app.
-Theo sổ tay 'xay-app-ai-cho-anh-vu': không gõ cứng model, lấy danh sách model thật,
+llm.py — Gọi LLM đa nhà cung cấp qua REST (không SDK), cho công cụ kiểm tra báo cáo TVGS.
+Không gõ cứng model, lấy danh sách model thật,
 bắt buộc Base URL với loại tương thích OpenAI, vá JSON bị cắt cụt, map lỗi tiếng Việt.
 Phụ thuộc: requests.
 """
@@ -56,8 +56,8 @@ def _call_anthropic(model, key, system, user, base_url=None):
 
 def _call_gemini(model, key, system, user, base_url=None):
     base = (base_url or "https://generativelanguage.googleapis.com").rstrip("/")
-    r = requests.post(f"{base}/v1beta/models/{model}:generateContent?key={key}",
-        timeout=DEFAULT_TIMEOUT, headers={"content-type": "application/json"},
+    r = requests.post(f"{base}/v1beta/models/{model}:generateContent",
+        timeout=DEFAULT_TIMEOUT, headers={"content-type": "application/json", "x-goog-api-key": key},
         json={"systemInstruction": {"parts": [{"text": system}]},
               "contents": [{"role": "user", "parts": [{"text": user}]}],
               "generationConfig": {"temperature": 0.2, "maxOutputTokens": MAX_OUTPUT_TOKENS}})
@@ -110,7 +110,7 @@ def list_models(provider, key, base_url=None):
     try:
         if provider == "gemini":
             base = (base_url or "https://generativelanguage.googleapis.com").rstrip("/")
-            r = requests.get(f"{base}/v1beta/models?key={key}&pageSize=200", timeout=30)
+            r = requests.get(f"{base}/v1beta/models?pageSize=200", timeout=30, headers={"x-goog-api-key": key})
             r.raise_for_status()
             out = [m.get("name", "").split("/", 1)[-1] for m in r.json().get("models", [])
                    if "generateContent" in (m.get("supportedGenerationMethods") or [])]

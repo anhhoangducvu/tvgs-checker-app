@@ -1,0 +1,186 @@
+{
+ "version": "2.0.0",
+ "ngay_cap_nhat": "2026-12-24",
+ "ghi_chu": "Danh mục để CHỌN căn cứ nào đưa vào đề cương (hien_hanh). Tình trạng hiệu lực, văn bản thay thế lấy từ kho pháp lý dùng chung (core/kho_phap_ly.py); khác nhau thì theo kho. khong_tu_doi: văn bản app Tạo giữ nguyên dù kho có bản thay thế, vì câu viện dẫn trong thư viện không đúng nội dung văn bản.",
+ "moc_hieu_luc": "2026-07-01",
+ "hien_hanh": [
+  {
+   "ky_hieu": "Luật Xây dựng số 135/2025/QH15",
+   "ngay": "10/12/2025",
+   "noi_dung": "Luật Xây dựng; hiệu lực từ 01/7/2026",
+   "nhom": "xd",
+   "mau": "B"
+  },
+  {
+   "ky_hieu": "Nghị định số 207/2026/NĐ-CP",
+   "ngay": "15/6/2026",
+   "noi_dung": "Quy định chi tiết một số điều của Luật Xây dựng về quản lý chất lượng, thi công xây dựng và bảo trì công trình xây dựng",
+   "nhom": "xd",
+   "mau": "B"
+  },
+  {
+   "ky_hieu": "Nghị định số 217/2026/NĐ-CP",
+   "ngay": "19/6/2026",
+   "noi_dung": "Quy định chi tiết một số điều của Luật Xây dựng về quản lý hoạt động xây dựng",
+   "nhom": "xd",
+   "mau": "B"
+  },
+  {
+   "ky_hieu": "Nghị định số 212/2026/NĐ-CP",
+   "ngay": "17/6/2026",
+   "noi_dung": "Điều kiện năng lực hoạt động xây dựng và quản lý thông tin năng lực",
+   "nhom": "xd",
+   "mau": "B"
+  },
+  {
+   "ky_hieu": "Nghị định số 209/2026/NĐ-CP",
+   "ngay": "15/6/2026",
+   "noi_dung": "Quy định chi tiết một số điều và biện pháp thi hành Luật Xây dựng về quản lý vật liệu xây dựng",
+   "nhom": "xd",
+   "mau": "N"
+  },
+  {
+   "ky_hieu": "Nghị định số 206/2026/NĐ-CP",
+   "ngay": "15/6/2026",
+   "noi_dung": "Quy định chi tiết về quản lý chi phí đầu tư xây dựng",
+   "nhom": "xd",
+   "mau": "N"
+  },
+  {
+   "ky_hieu": "Nghị định số 210/2026/NĐ-CP",
+   "ngay": "15/6/2026",
+   "noi_dung": "Quy định chi tiết và hướng dẫn thi hành một số điều của Luật Xây dựng về hợp đồng xây dựng",
+   "nhom": "xd",
+   "mau": "N"
+  },
+  {
+   "ky_hieu": "Thông tư số 32/2026/TT-BXD",
+   "ngay": "22/6/2026",
+   "noi_dung": "Quy định chi tiết một số điều của Nghị định số 207/2026/NĐ-CP về quản lý chất lượng, thi công xây dựng và bảo trì công trình xây dựng",
+   "nhom": "xd",
+   "mau": "B"
+  },
+  {
+   "ky_hieu": "Thông tư số 34/2026/TT-BXD",
+   "ngay": "25/6/2026",
+   "noi_dung": "Quy định chi tiết về cấp công trình xây dựng phục vụ quản lý hoạt động xây dựng",
+   "nhom": "xd",
+   "mau": "N"
+  },
+  {
+   "ky_hieu": "Thông tư số 41/2026/TT-BXD",
+   "ngay": "26/6/2026",
+   "noi_dung": "Quản lý chất lượng sản phẩm, hàng hóa vật liệu xây dựng",
+   "nhom": "xd",
+   "mau": "N"
+  },
+  {
+   "ky_hieu": "Thông tư số 42/2026/TT-BXD",
+   "ngay": "29/6/2026",
+   "noi_dung": "Kiểm định kỹ thuật an toàn máy, thiết bị, vật tư thuộc phạm vi quản lý của Bộ Xây dựng; hiệu lực từ 15/8/2026",
+   "nhom": "at",
+   "mau": "N"
+  },
+  {
+   "ky_hieu": "Luật An toàn, vệ sinh lao động số 84/2015/QH13",
+   "ngay": "25/6/2015",
+   "noi_dung": "Kiểm soát an toàn, vệ sinh lao động, huấn luyện, thiết bị có yêu cầu nghiêm ngặt",
+   "nhom": "at",
+   "mau": "B"
+  },
+  {
+   "ky_hieu": "QCVN 18:2021/BXD",
+   "ngay": "",
+   "noi_dung": "Quy chuẩn kỹ thuật quốc gia về an toàn trong thi công xây dựng",
+   "nhom": "at",
+   "mau": "B"
+  },
+  {
+   "ky_hieu": "Luật Phòng cháy, chữa cháy và cứu nạn, cứu hộ số 55/2024/QH15",
+   "ngay": "29/11/2024",
+   "noi_dung": "Phòng cháy, chữa cháy và cứu nạn, cứu hộ",
+   "nhom": "at",
+   "mau": "B"
+  },
+  {
+   "ky_hieu": "Nghị định số 105/2025/NĐ-CP",
+   "ngay": "",
+   "noi_dung": "Quy định chi tiết Luật Phòng cháy, chữa cháy và cứu nạn, cứu hộ (và văn bản sửa đổi, bổ sung)",
+   "nhom": "at",
+   "mau": "N"
+  },
+  {
+   "ky_hieu": "Luật Bảo vệ môi trường số 72/2020/QH14",
+   "ngay": "17/11/2020",
+   "noi_dung": "Bảo vệ môi trường trong thi công xây dựng",
+   "nhom": "at",
+   "mau": "N"
+  },
+  {
+   "ky_hieu": "Nghị định số 347/2026/NĐ-CP",
+   "ngay": "",
+   "noi_dung": "Sửa đổi, bổ sung Nghị định số 105/2025/NĐ-CP về PCCC và CNCH",
+   "nhom": "at",
+   "mau": "N"
+  },
+  {
+   "ky_hieu": "Thông tư số 36/2025/TT-BCA",
+   "ngay": "",
+   "noi_dung": "Hướng dẫn về phòng cháy, chữa cháy và cứu nạn, cứu hộ",
+   "nhom": "at",
+   "mau": "N"
+  },
+  {
+   "ky_hieu": "Luật Điện lực số 61/2024/QH15",
+   "ngay": "",
+   "noi_dung": "Áp dụng cho công tác điện, trạm biến áp, an toàn điện (QCVN 25:2025/BCT, QCVN 26:2025/BCT)",
+   "nhom": "mep",
+   "mau": "N"
+  },
+  {
+   "ky_hieu": "QCVN 02:2019/BLĐTBXH (Thông tư số 42/2019/TT-BLĐTBXH)",
+   "ngay": "",
+   "noi_dung": "An toàn lao động đối với thang máy – kiểm định, nghiệm thu thang máy",
+   "nhom": "mep",
+   "mau": "N"
+  },
+  {
+   "ky_hieu": "Luật Đấu thầu số 22/2023/QH15",
+   "ngay": "23/6/2023",
+   "noi_dung": "Lựa chọn nhà thầu, khi dự án thuộc phạm vi áp dụng; dùng kèm các luật sửa đổi, bổ sung",
+   "nhom": "dt",
+   "mau": "N",
+   "chi": "QLDA"
+  },
+  {
+   "ky_hieu": "Luật Đo đạc và bản đồ số 27/2018/QH14",
+   "ngay": "14/6/2018",
+   "noi_dung": "Hoạt động đo đạc và bản đồ; dùng kèm các luật sửa đổi, bổ sung",
+   "nhom": "ks",
+   "mau": "N",
+   "chi": "KHAO_SAT"
+  },
+  {
+   "ky_hieu": "Thông tư số 68/2015/TT-BTNMT",
+   "ngay": "22/12/2015",
+   "noi_dung": "Quy định kỹ thuật đo đạc trực tiếp địa hình phục vụ thành lập bản đồ địa hình và cơ sở dữ liệu nền địa lý tỷ lệ 1:500, 1:1000, 1:2000, 1:5000",
+   "nhom": "ks",
+   "mau": "N",
+   "chi": "KHAO_SAT"
+  },
+  {
+   "ky_hieu": "Thông tư số 24/2018/TT-BTNMT",
+   "ngay": "15/11/2018",
+   "noi_dung": "Kiểm tra, thẩm định, nghiệm thu chất lượng sản phẩm đo đạc và bản đồ; dùng kèm văn bản sửa đổi, bổ sung",
+   "nhom": "ks",
+   "mau": "N",
+   "chi": "KHAO_SAT"
+  }
+ ],
+ "khong_tu_doi": [
+  {
+   "ky_hieu": "11/2021/TT-BXD",
+   "ly_do": "câu viện dẫn nói về thí nghiệm chuyên ngành, còn thông tư này về chi phí, cần xác định lại văn bản đúng"
+  }
+ ]
+}

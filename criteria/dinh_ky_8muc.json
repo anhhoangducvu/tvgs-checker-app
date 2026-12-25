@@ -6,7 +6,7 @@
     "version": "2.0",
     "description": "Báo cáo ĐỊNH KỲ về công tác giám sát thi công xây dựng công trình/hạng mục công trình — lập theo kỳ (tuần/tháng/quý), nội dung luôn gắn với 'trong kỳ báo cáo'. Khác với báo cáo hoàn thành (12 mục, Phụ lục IVb).",
     "created": "2026-06-10",
-    "updated_by": "Hoàng Đức Vũ + Claude (từ chú thích trong file Phu luc 4 - ND 06-2021.docx)",
+    "updated_by": "Hoàng Đức Vũ (từ chú thích trong file Phu luc 4 - ND 06-2021.docx)",
     "nghi_dinh": "nd06"
   },
   "cau_truc_muc": {
@@ -121,7 +121,7 @@
   },
   "muc_2": {
     "ten": "Năng lực nhà thầu thi công (so với hồ sơ dự thầu + hợp đồng)",
-    "chu_thich_goc": "a) Tên đơn vị thi công. b) Đánh giá năng lực chỉ huy trưởng/giám đốc dự án/người phụ trách kỹ thuật so với hợp đồng và quy định pháp luật hiện hành (NĐ 175/2024) — phải có BẢNG KÊ thể hiện đánh giá bằng tiêu chí gì. c) Thống kê + đánh giá máy móc thiết bị phục vụ thi công TRONG KỲ so với hợp đồng — phải có BẢNG THỐNG KÊ. Phải thể hiện hồ sơ dự thầu đã được duyệt chưa, hợp đồng xây dựng có đóng dấu/đủ pháp lý không.",
+    "chu_thich_goc": "a) Tên đơn vị thi công. b) Đánh giá năng lực chỉ huy trưởng/giám đốc dự án/người phụ trách kỹ thuật so với hợp đồng và quy định pháp luật tại thời điểm báo cáo (NĐ 175/2024 – áp dụng cho báo cáo ghi ngày trước 01/7/2026) — phải có BẢNG KÊ thể hiện đánh giá bằng tiêu chí gì. c) Thống kê + đánh giá máy móc thiết bị phục vụ thi công TRONG KỲ so với hợp đồng — phải có BẢNG THỐNG KÊ. Phải thể hiện hồ sơ dự thầu đã được duyệt chưa, hợp đồng xây dựng có đóng dấu/đủ pháp lý không.",
     "tu_khoa_bat_buoc": [
       {
         "pattern": "năng lực",
