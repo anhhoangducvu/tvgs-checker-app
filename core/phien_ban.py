@@ -28,8 +28,9 @@ def bam(duong_dan):
 
 
 def tep_lech():
-    """Các tệp thiếu hoặc đã bị sửa so với lúc dựng. Rỗng là khớp hoàn toàn."""
+    """Các tệp thiếu hoặc đã bị sửa so với lúc dựng. Rỗng là khớp hoàn toàn.
+    Bỏ qua tệp ẩn (.gitignore, .streamlit/...): kéo thả lên GitHub hay bị sót, và không thuộc bộ quy tắc."""
     if not DONG_BO.get("tep"):
         return ["DONG_BO.json"]
     return [t for t, h in DONG_BO["tep"].items()
-            if not os.path.isfile(os.path.join(GOC, t)) or bam(os.path.join(GOC, t)) != h]
+            if not t.startswith(".") and (not os.path.isfile(os.path.join(GOC, t)) or bam(os.path.join(GOC, t)) != h)]

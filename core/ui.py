@@ -80,9 +80,23 @@ button[kind="primary"]:disabled {background:#e3e5ef; border-color:#e3e5ef; color
 MAU = {"do": ("#C00000", "#FDE4E1"), "cam": ("#8a3d0a", "#FFF1DE"), "la": ("#1f5a24", "#E4F3E6"), "xanh": ("#00566c", "#E1F4FA"), "xam": ("#3B4656", "#ECEFF4")}
 
 
+def _cau_hinh():
+    """Áp màu và giới hạn tệp ngay trong app: tệp ẩn .streamlit/config.toml hay bị sót khi đẩy lên GitHub."""
+    try:
+        from streamlit import config
+        for k, v in {"theme.base": "light", "theme.primaryColor": "#0C0150", "theme.backgroundColor": "#ffffff",
+                     "theme.secondaryBackgroundColor": "#eef1f8", "theme.textColor": "#2b2b33",
+                     "server.maxUploadSize": 300, "client.toolbarMode": "minimal"}.items():
+            if config.get_option(k) != v:
+                config.set_option(k, v)
+    except Exception:  # noqa: BLE001 – Streamlit đổi cách cấu hình thì chỉ mất màu, app vẫn chạy
+        pass
+
+
 def mo_app():
     """Gọi đầu tiên: cấu hình trang, trang đăng nhập, rồi mới nạp kiểu dáng của app."""
     from PIL import Image
+    _cau_hinh()
     DN.setup(TEN, Image.open(ICON))
     DN.gate(TEN, MO_TA, logo=LOGO)
     st.markdown(CSS, unsafe_allow_html=True)

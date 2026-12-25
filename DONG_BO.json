@@ -1,6 +1,6 @@
 {
  "cong_cu": "Kiểm tra báo cáo tư vấn giám sát",
- "phien_ban": "2.5.0",
+ "phien_ban": "2.5.1",
  "ngay": "25/12/2026",
  "tep": {
   "1_CAI_DAT.bat": "9a2b104d17460ea11939fe42cdd1f1d1ced2c18d62f6432f375c72a0d9a9555f",
@@ -22,9 +22,9 @@
   "core/dang_nhap.py": "69fab03a4c06886ec4b157b4330b6454861921466158f146c7b07d4c29a632dd",
   "core/llm.py": "2f7f53add6282da4988152e47cda79338445ab944b1747be7eed595519152072",
   "core/loi_chung.py": "b72824ba548a1e34fb959c617e476fa168d28905373e733c381f9ec7d41cd4ec",
-  "core/phien_ban.py": "cf85315c8400d793421d4ff61c2437d30ea0118b2e0bda6da8bf121b518f3de3",
+  "core/phien_ban.py": "fd80d3f06dbf63effe2c08c8b71fab2097d59e407018846a5e0b4e25b4ceb5a8",
   "core/render_html.py": "d1d71a0bd80ba11957db9f9828a3519a2fb8aeaec0b2163fa6d886d1318fb6cb",
-  "core/ui.py": "e438e416b524becdb011f62b65b9870d01c692edc8e0eefeb3781831341de1fc",
+  "core/ui.py": "635982f4ef8f0fd47b2d59c346ce614a148936bae144c9fd5879f355059b7d65",
   "packages.txt": "a289bbac0732c22be13ea315189cdea82e18e46613a2f3f707aab49deca26a8e",
   "requirements.txt": "decc3625d4cd23c88631d9463c8bccf96a943e7cbceaf78bb7e99fce7f11a33f",
   "loi/extract_sections.py": "5c75eb3f6408c884be5916a589639d800f7f5d782a1a3fbfc8a0a681494cf026",
